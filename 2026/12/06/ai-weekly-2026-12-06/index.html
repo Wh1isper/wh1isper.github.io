@@ -1,0 +1,854 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/icon.png">
+  <link rel="icon" href="/img/icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#1e293b">
+  <meta name="author" content="Wh1isper">
+  <meta name="keywords" content="LLM,AI Agent,Coding Agent,大模型,软件架构,技术博客,AGI,数据可观测性">
+  
+    <meta name="description" content="2026-11-30 至 2026-12-06 AI 行业周报，共 21 条经核验的事件，涵盖头部大厂、创业公司、基础模型、论文与研究进展、开源项目与社区讨论、其他趋势。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 行业周报 · 2026 年 12 月第 1 周（11&#x2F;30 - 12&#x2F;06）">
+<meta property="og:url" content="https://blog.wh1isper.top/2026/12/06/ai-weekly-2026-12-06/">
+<meta property="og:site_name" content="Wh1isper&#39;s Blog">
+<meta property="og:description" content="2026-11-30 至 2026-12-06 AI 行业周报，共 21 条经核验的事件，涵盖头部大厂、创业公司、基础模型、论文与研究进展、开源项目与社区讨论、其他趋势。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-06T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T09:23:32.720Z">
+<meta property="article:author" content="Wh1isper">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="AI Weekly">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>AI 行业周报 · 2026 年 12 月第 1 周（11/30 - 12/06） - Wh1isper&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.wh1isper.top","root":"/","version":"1.9.5-a","typing":{"enable":true,"typeSpeed":52,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#3b82f6","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"UxmZ2XxzB27R72DeVnkWCjqQ-gzGzoHsz","app_key":"HpkitfFmB6ANUfvUkWOqP43C","server_url":"https://uxmz2xxz.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', '');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Wh1isper's Blog" type="application/atom+xml">
+  <link rel="canonical" href="https://blog.wh1isper.top/2026/12/06/ai-weekly-2026-12-06/">
+  <meta property="og:image" content="https://blog.wh1isper.top/img/post-bg-unix-linux.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 行业周报 · 2026 年 12 月第 1 周（11/30 - 12/06）","url":"https://blog.wh1isper.top/2026/12/06/ai-weekly-2026-12-06/","datePublished":"2026-12-06T15:00:00.000Z","dateModified":"2026-12-07T09:23:32.720Z","author":{"@type":"Person","name":"Wh1isper"},"publisher":{"@type":"Person","name":"Wh1isper"},"description":"2026-11-30 至 2026-12-06 AI 行业周报，共 21 条经核验的事件，涵盖头部大厂、创业公司、基础模型、论文与研究进展、开源项目与社区讨论、其他趋势。","image":"https://blog.wh1isper.top/img/post-bg-unix-linux.jpg"}</script>
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Wh1isper</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/AI-Weekly/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>AI Weekly</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                <span>RSS</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/post-bg-unix-linux.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2026-11-30 至 2026-12-06 AI 行业动态整理"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-06 23:00" pubdate>
+          2026年12月6日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          9 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">2026-11-30 至 2026-12-06 AI 行业动态整理</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="AI-行业周报-·-2026-年-12-月第-1-周（11-30-12-06）"><a href="#AI-行业周报-·-2026-年-12-月第-1-周（11-30-12-06）" class="headerlink" title="AI 行业周报 · 2026 年 12 月第 1 周（11&#x2F;30 - 12&#x2F;06）"></a>AI 行业周报 · 2026 年 12 月第 1 周（11&#x2F;30 - 12&#x2F;06）</h1><p>覆盖 2026-11-30 至 2026-12-06；截至北京时间 12 月 6 日晚，检索 13 个方向，收录 21 条经来源与日期核验的事件。剔除旧闻转载、日期不明及未能核实的消息。日期采用原始来源口径，论文按 arXiv 首次提交日；模型规格和实验结果采用发布方或作者口径。</p>
+<h2 id="一、头部大厂"><a href="#一、头部大厂" class="headerlink" title="一、头部大厂"></a>一、头部大厂</h2><h3 id="国内"><a href="#国内" class="headerlink" title="国内"></a>国内</h3><ul>
+<li><strong>字节跳动发布 Seed Audio 1.5</strong>（2026-11-30）<br>新版支持以视频画面作为时间参考，把对白、音乐和音效分轨输出，单次生成最长六分钟。视频配音覆盖 30 多种语言。<a target="_blank" rel="noopener" href="https://technode.com/2026/12/01/bytedance-launches-seed-audio-1-5-with-video-references-and-separate-audio-tracks/">TechNode 报道</a></li>
+</ul>
+<h3 id="海外"><a href="#海外" class="headerlink" title="海外"></a>海外</h3><ul>
+<li><p><strong>AWS 预览 Amazon Bedrock Gateway 和智能路由</strong>（2026-12-01）<br>网关把 Bedrock 和受支持的外部模型提供商纳入同一入口，集中管理访问、用量和预算；智能路由尝试按请求复杂度选择模型。两项能力处于受限预览。<a target="_blank" rel="noopener" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/">AWS 公告</a></p>
+</li>
+<li><p><strong>Claude Managed Agents 登陆 Amazon Bedrock 测试版</strong>（2026-12-01）<br>在受支持区域，团队可由 Bedrock 托管 Claude 智能体的运行环境，无需自行部署智能体运行框架。部分 Claude Managed Agents 功能尚未在 Bedrock 提供。<a target="_blank" rel="noopener" href="https://claude.com/changelog/claude-managed-agents-on-amazon-bedrock">Anthropic 更新日志</a></p>
+</li>
+<li><p><strong>Claude 推出 Apple Watch 应用</strong>（2026-12-01）<br>用户可在手表上通过语音与 Claude 对话，覆盖所有 Claude 套餐。<a target="_blank" rel="noopener" href="https://claude.com/changelog/claude-comes-to-apple-watch">Anthropic 更新日志</a></p>
+</li>
+<li><p><strong>OpenAI 扩大 ChatGPT dots 的可用范围</strong>（2026-12-02）<br>能在对话之外继续跟进任务的 dots 扩展至全球 Plus 用户，并在欧洲经济区、英国和瑞士向多个套餐推出；本次同时上线 dots 隐私中心。<a target="_blank" rel="noopener" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI 公告</a></p>
+</li>
+<li><p><strong>OpenAI 与 Salesforce 扩大合作，测试新版 Salesforce 插件</strong>（2026-12-02）<br>新版插件将 Marketing Cloud 和 Revenue Cloud 的工作流引入 ChatGPT。团队可用语音查询客户信息，也可把需要持续跟进的工作交给 dots；该插件仍处于测试阶段。<a target="_blank" rel="noopener" href="https://openai.com/index/expanding-our-salesforce-partnership/">OpenAI 公告</a></p>
+</li>
+</ul>
+<h2 id="二、创业公司"><a href="#二、创业公司" class="headerlink" title="二、创业公司"></a>二、创业公司</h2><h3 id="国内-1"><a href="#国内-1" class="headerlink" title="国内"></a>国内</h3><ul>
+<li><strong>阶跃星辰发布旗舰基座模型 Step 5</strong>（2026-12-01）<br>Step 5 采用混合专家架构，约 6000 亿总参数、270 亿激活参数。<a target="_blank" rel="noopener" href="https://finance.sina.com.cn/stock/t/2026-12-02/doc-inkasyrq9426110.shtml">界面新闻报道（新浪转载）</a></li>
+</ul>
+<h3 id="海外-1"><a href="#海外-1" class="headerlink" title="海外"></a>海外</h3><ul>
+<li><p><strong>物流 AI 公司 Augment 宣布完成 1 亿美元 B 轮融资</strong>（2026-12-01）<br>Generation Investment Management 领投。资金将用于扩展业务并继续开发 Augie，覆盖订舱、货运追踪和签收凭证等流程。<a target="_blank" rel="noopener" href="https://www.ttnews.com/articles/augment-raises-100m-logistics">Transport Topics 报道</a></p>
+</li>
+<li><p><strong>AI 用户研究平台 Outset 完成 8000 万美元 C 轮融资</strong>（2026-12-02）<br>Scale Venture Partners 领投。Outset 用 AI 主持访谈并整理定性研究结果，公司的累计融资达到 1.31 亿美元。<a target="_blank" rel="noopener" href="https://outset.ai/resources/blog/outset-raises-series-c">Outset 公告</a></p>
+</li>
+<li><p><strong>Cognition 融资逾 30 亿美元，估值 780 亿美元</strong>（2026-12-03）<br>Devin 开发商公布新一轮融资，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 与 Avenir 领投。<a target="_blank" rel="noopener" href="https://cognition.com/blog/cognition-at-78b">Cognition 公告</a></p>
+</li>
+<li><p><strong>推理平台 Baseten 完成 30 亿美元 G 轮融资</strong>（2026-12-03）<br>Sands Capital 和 Altimeter Capital 领投，本轮估值 300 亿美元。Baseten 为企业提供生产环境中的模型部署与推理服务。<a target="_blank" rel="noopener" href="https://www.baseten.co/blog/announcing-our-series-g/">Baseten 公告</a></p>
+</li>
+</ul>
+<h2 id="三、基础模型"><a href="#三、基础模型" class="headerlink" title="三、基础模型"></a>三、基础模型</h2><ul>
+<li><p><strong>Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate</strong>（2026-12-02）<br>两款模型分别面向实时语音交互和实时翻译。Gemini 4 Live 可依据摄像头或共享屏幕的画面变化主动提示；翻译模型覆盖 70 多种语言。开发者可在 Google AI Studio 和 Gemini Live API 试用。<a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google 公告</a></p>
+</li>
+<li><p><strong>MiniMax 发布开放权重的原生多模态旗舰 M4</strong>（2026-12-03）<br>M4 是混合专家模型，总参数 2.74 万亿、每 token 激活 660 亿参数，支持百万 token 上下文。发布方披露了对昇腾 950DT 和真武 M890 等芯片的适配。<a target="_blank" rel="noopener" href="https://www.minimax.io/blog/m4">MiniMax 技术公告</a> · <a target="_blank" rel="noopener" href="https://www.chinanews.com.cn/cj/2026/12-04/10742522.shtml">中新网日期核验</a></p>
+</li>
+</ul>
+<h2 id="四、论文与研究进展"><a href="#四、论文与研究进展" class="headerlink" title="四、论文与研究进展"></a>四、论文与研究进展</h2><ul>
+<li><p><strong>Self-Evolve Safely：衡量多模态智能体自我演化中的可信度退化</strong>（2026-12-01）<br>作者提出 ADAPT，用不确定性和行为对用户意图的偏离衡量演化异常，并分别评估模型、工具、工作流和记忆四种更新路径。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.02376">arXiv</a></p>
+</li>
+<li><p><strong>VESPER：评估视觉语言模型能否及时建议机器人停手</strong>（2026-12-01）<br>基准在潜在伤害发生前截断视频，要求模型预测继续执行的后果，并判断何时应让人员安全优先于原任务。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.00917">arXiv</a></p>
+</li>
+<li><p><strong>SLAE：通过局部权重编辑改善视觉安全判断</strong>（2026-12-03）<br>研究关注文本安全判断能否迁移到图像输入。作者报告，在所测多模态模型上，稀疏权重编辑改善了视觉安全表现，同时保留了常规视觉问答能力。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2612.05336">arXiv</a></p>
+</li>
+</ul>
+<h2 id="五、开源项目与社区讨论"><a href="#五、开源项目与社区讨论" class="headerlink" title="五、开源项目与社区讨论"></a>五、开源项目与社区讨论</h2><ul>
+<li><p><strong>vLLM Semantic Router 0.5 Ariadne 发布</strong>（2026-12-02）<br>新版把意图分类、模型选择和推理档位等路由判断集中到一个决策模型，并保留路由记录以便回看。0.5 含破坏性配置变更，现有用户需参照迁移说明。<a target="_blank" rel="noopener" href="https://vllm.ai/blog/2026-12-02-v0.5-vllm-sr-ariadne-release">vLLM 发布公告</a></p>
+</li>
+<li><p><strong>Hacker News 讨论 MiniMax M4 推理吞吐的比较口径</strong>（2026-12-03）<br>社区围绕不同模型和芯片之间的吞吐比较展开讨论，关注量化、硬件规格和部署条件。这些评论提出了需要复测的问题，并非独立测试结果。<a target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50747624">Hacker News 讨论</a></p>
+</li>
+</ul>
+<h2 id="六、其他趋势"><a href="#六、其他趋势" class="headerlink" title="六、其他趋势"></a>六、其他趋势</h2><ul>
+<li><p><strong>Hetzner 推出在欧洲托管的开放权重模型推理 API</strong>（2026-12-01）<br>服务提供兼容 OpenAI 的接口、按使用量计费和支出上限，为需要欧洲托管的团队增加了一种推理选项。<a target="_blank" rel="noopener" href="https://www.hetzner.com/blog/news-hetzner-inference-api-nutze-open-weight-ki-modelle/">Hetzner 公告</a></p>
+</li>
+<li><p><strong>工信部公布“智赋万企”人工智能赋能中小企业全国行通知</strong>（2026-12-02）<br>通知于 11 月 4 日成文、12 月 2 日公开，提出组织地方落地活动，并征集专家服务团、免费专题课程及典型产品和解决方案。<a target="_blank" rel="noopener" href="https://www.miit.gov.cn/jgsj/qyj/wjfb/art/2026/art_e0077ad6688145278b094975cb3097c0.html">工信部通知</a></p>
+</li>
+<li><p><strong>Challenger 发布美国 11 月企业裁员计划统计</strong>（2026-12-03）<br>企业公告中有 20,992 个计划裁减岗位将 AI 列为原因，占当月统计的 28%，高于 10 月的 1,265 个。该数字反映企业披露的裁员计划和所列原因，不等同于实际裁员数或 AI 的独立因果效应。<a target="_blank" rel="noopener" href="https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/">Challenger 原始报告</a></p>
+</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/AI-Weekly/" class="category-chain-item">AI Weekly</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/AI/" class="print-no-link">#AI</a>
+      
+        <a href="/tags/LLM/" class="print-no-link">#LLM</a>
+      
+        <a href="/tags/Agent/" class="print-no-link">#Agent</a>
+      
+        <a href="/tags/AI-Weekly/" class="print-no-link">#AI Weekly</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>AI 行业周报 · 2026 年 12 月第 1 周（11/30 - 12/06）</div>
+      <div>https://blog.wh1isper.top/2026/12/06/ai-weekly-2026-12-06/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Wh1isper</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月6日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/29/ai-weekly-2026-11-29/" title="AI 行业周报 · 2026 年 11 月第 5 周（11/23 - 11/29）">
+                        <span class="hidden-mobile">AI 行业周报 · 2026 年 11 月第 5 周（11/23 - 11/29）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"Wh1isper/wh1isper.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkxNjUyNjUyMTA=","category":"Comments","category-id":"DIC_kwDOCdm_Os4CzNv3","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"neutral"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
