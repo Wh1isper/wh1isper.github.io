@@ -1,0 +1,892 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/icon.png">
+  <link rel="icon" href="/img/icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#1e293b">
+  <meta name="author" content="Wh1isper">
+  <meta name="keywords" content="LLM,AI Agent,Coding Agent,大模型,软件架构,技术博客,AGI,数据可观测性">
+  
+    <meta name="description" content="复盘 2026 年被验证的两条行业主线（云上 Agent 架构与实时双工 Computer Use），总结从内部 Agent 平台、多上下文协同演进到全栈开源 Agent Foundation（A13N）的工程实践，并展望 2027 年共情交互、AI for Science 与端到端具身智能。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 年终复盘与 2027 展望：从 Agent 底座、多上下文协同到知觉与具身">
+<meta property="og:url" content="https://blog.wh1isper.top/2026/12/23/2026-review-and-2027-outlook/">
+<meta property="og:site_name" content="Wh1isper&#39;s Blog">
+<meta property="og:description" content="复盘 2026 年被验证的两条行业主线（云上 Agent 架构与实时双工 Computer Use），总结从内部 Agent 平台、多上下文协同演进到全栈开源 Agent Foundation（A13N）的工程实践，并展望 2027 年共情交互、AI for Science 与端到端具身智能。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/01-skydive-duplex-vs-loop.webp">
+<meta property="og:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/02-multi-context-evolution.webp">
+<meta property="og:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/03a-a13n-service-runtime.webp">
+<meta property="og:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/03b-a13n-claw-architecture.webp">
+<meta property="og:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/04-a13n-harness-ui-envd.webp">
+<meta property="og:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/05-embodied-positronic-brain.webp">
+<meta property="article:published_time" content="2026-12-23T02:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T06:25:18.302Z">
+<meta property="article:author" content="Wh1isper">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="年终总结">
+<meta property="article:tag" content="AGI">
+<meta property="article:tag" content="Agent Foundation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.wh1isper.top/img/2026-12-23-2026-review-and-2027-outlook/01-skydive-duplex-vs-loop.webp">
+  
+  
+  
+  <title>2026 年终复盘与 2027 展望：从 Agent 底座、多上下文协同到知觉与具身 - Wh1isper&#39;s Blog</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.wh1isper.top","root":"/","version":"1.9.5-a","typing":{"enable":true,"typeSpeed":52,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#3b82f6","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":"UxmZ2XxzB27R72DeVnkWCjqQ-gzGzoHsz","app_key":"HpkitfFmB6ANUfvUkWOqP43C","server_url":"https://uxmz2xxz.lc-cn-n1-shared.com","path":"window.location.pathname","ignore_local":true}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+
+  
+    <!-- Google tag (gtag.js) -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        Fluid.utils.createScript("https://www.googletagmanager.com/gtag/js?id=", function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', '');
+        });
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+    
+  
+
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Wh1isper's Blog" type="application/atom+xml">
+  <link rel="canonical" href="https://blog.wh1isper.top/2026/12/23/2026-review-and-2027-outlook/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 年终复盘与 2027 展望：从 Agent 底座、多上下文协同到知觉与具身","url":"https://blog.wh1isper.top/2026/12/23/2026-review-and-2027-outlook/","datePublished":"2026-12-23T02:45:00.000Z","dateModified":"2026-12-23T06:25:18.302Z","author":{"@type":"Person","name":"Wh1isper"},"publisher":{"@type":"Person","name":"Wh1isper"},"description":"复盘 2026 年被验证的两条行业主线（云上 Agent 架构与实时双工 Computer Use），总结从内部 Agent 平台、多上下文协同演进到全栈开源 Agent Foundation（A13N）的工程实践，并展望 2027 年共情交互、AI for Science 与端到端具身智能。","image":"https://blog.wh1isper.top/img/post-bg-coffee.jpeg"}</script>
+</head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Wh1isper</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/AI-Weekly/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>AI Weekly</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/atom.xml">
+                <i class="iconfont icon-rss"></i>
+                <span>RSS</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/post-bg-coffee.jpeg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="这一年做过的系统、被验证的判断，以及明年的三个方向"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-23 10:45" pubdate>
+          2026年12月23日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          7.6k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          26 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">这一年做过的系统、被验证的判断，以及明年的三个方向</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>站在 2026 年底回头看，这一年无论是行业演进还是我自己手头做过的系统，都比年初预想得走得更快。</p>
+<p>这篇文章做一次完整复盘：前半部分对照年初的两个预测，看今年行业里真正跑通了什么；中间沿着时间线，记录我们从内部 Agent 平台、多上下文协同一路做到全栈开源 <a target="_blank" rel="noopener" href="https://github.com/converge-ai-labs/agent-foundation">Agent Foundation（A13N）</a> 的工程演进；最后写下我对 2027 年的三个判断——共情交互、开环任务里的 AI for Science，以及走向“正子脑”形态的具身智能。</p>
+<span id="more"></span>
+
+<h2 id="一、2026-年被验证的两个年初判断"><a href="#一、2026-年被验证的两个年初判断" class="headerlink" title="一、2026 年被验证的两个年初判断"></a>一、2026 年被验证的两个年初判断</h2><p>年初的时候，我对今年做过两个偏架构和交互层面的判断。到年底看，这两件事都从纸面讨论变成了已经跑通的现实。</p>
+<h3 id="1-1-Agentic-Loop-与环境分离，成为云上-Agent-的默认范式"><a href="#1-1-Agentic-Loop-与环境分离，成为云上-Agent-的默认范式" class="headerlink" title="1.1 Agentic Loop 与环境分离，成为云上 Agent 的默认范式"></a>1.1 Agentic Loop 与环境分离，成为云上 Agent 的默认范式</h3><p>第一件事，是 <strong>Agentic Loop 与执行环境分离</strong> 的云上 Agent 架构——行业里现在更多叫它 Agent Platform 或 Managed Agent。</p>
+<p>年初我在 <a href="/2026/01/20/environment-as-dependency-inversion/" title="Environment as Dependency Inversion">《Environment as Dependency Inversion》</a> 和 <a href="/2026/02/17/architecture-of-cloud-agent/" title="聊聊云上Agent的架构设计">《聊聊云上Agent的架构设计》</a> 里反复拆解过这个边界：模型推理和控制流留在云端持久运行，实际干活的计算与状态留在可插拔的环境里。这一年，行业非常扎实地把这套架构做出来了。大量 Personal Agent 和商业产品都建立在这个前提之上——云上的 Agent 既可以直接调度用户本地的电脑，也可以随时拉起和操控云上虚拟机。</p>
+<p>解耦之后，Agent 终于脱离了“本地终端里开一个临时进程”的形态，开始具备跨设备、长时间运行和云端托管的工程基础。</p>
+<h3 id="1-2-双工模型叠加-Computer-Use，打通实时交互的前置科技树"><a href="#1-2-双工模型叠加-Computer-Use，打通实时交互的前置科技树" class="headerlink" title="1.2 双工模型叠加 Computer Use，打通实时交互的前置科技树"></a>1.2 双工模型叠加 Computer Use，打通实时交互的前置科技树</h3><p>第二件事，原本到下半年我都以为今年没戏了，但最近 OpenAI 发布的 <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Skydive</a> 给出了一个极具说服力的样板。</p>
+<p>年初的时候，Realtime 语音模型的 Agentic 能力、工具调用能力和实际解题能力都很弱，更多只能停留在闲聊层面。我当时的判断是，实时语音交互的 Agent 必须等模型底座本身完成突破，一旦打通，它在交互上会带来质变——真正解放双手，成为未来 AgentOS 或掌上助理的前置科技树。</p>
+<p>Skydive 以 <a target="_blank" rel="noopener" href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">GPT-6.1 Terra</a> 为底座，把这件事落在了实处。它的关键在于把 <strong>Computer Use 这种高度通用的解题能力直接训练进了双工模型</strong>。</p>
+<p>传统的 Computer Use 本质上是一个慢速的回合制循环：截一张图、发到云端、等模型返回 tool call、执行一次点击、再截图。Skydive 换成了并行流式交互：桌面画面作为实时视频流持续喂给模型，麦克风原始音频作为 audio token 同步输入。模型边看、边听、边推理、边操作，甚至在你话还没说完的时候就已经开始操作界面，并支持屏幕标注、随时语音打断与人工接管，端到端交互速度比老的截图轮询快了一个量级以上。</p>
+<p><img src="/img/2026-12-23-2026-review-and-2027-outlook/01-skydive-duplex-vs-loop.webp" srcset="/img/loading.gif" lazyload alt="交互范式演进：传统 Computer Use 的回合制轮询与 Skydive + GPT-6.1 Terra 实时双工流对比。"></p>
+<p>双工交互加上通用的 Computer Use 解题能力，组合出来的结果已经非常接近理想中的实时助手形态。</p>
+<hr>
+<h2 id="二、2026-工程实践主线：从内部平台到开源-Agent-Foundation"><a href="#二、2026-工程实践主线：从内部平台到开源-Agent-Foundation" class="headerlink" title="二、2026 工程实践主线：从内部平台到开源 Agent Foundation"></a>二、2026 工程实践主线：从内部平台到开源 Agent Foundation</h2><p>聊完行业切面，回到我今年自己动手做过的东西。全年基本沿着一条清晰的递进路线在走：先搭底座平台，再探索多形态的 Agent 产品与上下文协同，最后把经验沉淀为自底向上的开源基础设施。</p>
+<h3 id="2-1-内部-Agent-平台与三种-Agent-形态探索"><a href="#2-1-内部-Agent-平台与三种-Agent-形态探索" class="headerlink" title="2.1 内部 Agent 平台与三种 Agent 形态探索"></a>2.1 内部 Agent 平台与三种 Agent 形态探索</h3><p>年初到四五月份，我的主要精力放在构建内部 Agent 平台，把云上运行、环境隔离、工具接入这些基础能力跑稳。</p>
+<p>平台搭好之后，我们紧接着去探索 Personal Agent 和 Team Agent 到底应该长什么样。当时先后做过三种形态：</p>
+<ol>
+<li><strong>类 Manus 形态</strong>：每个人拥有一个独立工作区，通过一个专属 Bot 去连接和调用自己工作区里的资源。</li>
+<li><strong>单一 Agent 身份 + 多 Channel 独立上下文</strong>：对外看起来是同一个 Agent，但私聊、项目群、架构群各自维护独立的会话上下文。</li>
+<li><strong>单一 Agent 身份 + 全 Channel 共享同一上下文</strong>：同一个 Agent 身份背后，把所有 Channel 的消息收束到一份共享上下文里。</li>
+</ol>
+<p>这三种形态很快把一个核心工程难题推到了台前：<strong>当存在多个 Channel 和多个上下文时，N 对 N 的信息究竟该怎么共享和流转？</strong></p>
+<h3 id="2-2-多上下文协同的三次演进：潜意识-消息队列-Orchestrator"><a href="#2-2-多上下文协同的三次演进：潜意识-消息队列-Orchestrator" class="headerlink" title="2.2 多上下文协同的三次演进：潜意识 -&gt; 消息队列 -&gt; Orchestrator"></a>2.2 多上下文协同的三次演进：潜意识 -&gt; 消息队列 -&gt; Orchestrator</h3><p>针对 N 对 N 的上下文共享问题，我们的架构经历了三次迭代：</p>
+<p><strong>第一版：潜意识驱动架构（Subconscious Layer）</strong></p>
+<p>五月份我在 <a href="/2026/05/20/proactive-agent-attention/" title="构建潜意识：一种 Proactive Agent 构建方式">《构建潜意识：一种 Proactive Agent 构建方式》</a> 里详细写过这一版设计。思路是在前台各个独立的 Conversation Session 之外，增加一层后台的潜意识注意力层，持续观察跨群、跨私聊的信号，再按需把相关上下文路由回目标 Session。这套结构把“上下文归属”和“跨会话路由”拆得很清楚，但系统本身的编排复杂度偏高。</p>
+<p><strong>第二版：受 Raft（原名 Slock）启发，引入消息队列</strong></p>
+<p>随着年中模型能力继续提升，加上受到 <a target="_blank" rel="noopener" href="https://raft.build/resources/blog/introducing-raft-where-humans-and-agents-build-together/">Raft（原名 Slock）</a> 这类人机协作工作区的启发，我们发现给 Agent 显式设计一套 <strong>消息队列（Agent Inbox）</strong> 让它自主消费，往往比复杂的后台路由更直接、更可控。</p>
+<p>Raft 团队在工程博客 <a target="_blank" rel="noopener" href="https://raft.build/resources/blog/is-having-agents-in-the-room-meant-to-be-chaotic/">《Is Having Agents in the Room Meant to Be Chaotic?》</a> 里把背后的根因点得很透：人类在群聊里是持续在场感知（continuous presence）的，而 Agent 本质上是回合制（turn-based）的。强行把 Agent 塞进面向人类的聊天室，要么靠 <code>@mention</code> 把它阉割成哑巴，要么放开发言导致多 Agent 刷屏撞车。Raft 的做法是围绕 AX（Agent Experience）提供显式的 <a target="_blank" rel="noopener" href="https://docs.raft.build/developers/sdk/external-agents/wake-and-status/">Agent Inbox 与唤醒确认机制</a>（配合发送侧的 Held Draft 状态检查），把来自不同 Channel 的事件、提及和任务统一收口进队列，让 Agent 自己决定读取、回复、改写还是保持沉默。</p>
+<p><strong>第三版：Orchestrator + Subagent Dispatch，扩展吞吐上限</strong></p>
+<p>引入消息队列之后，新的瓶颈马上暴露出来：系统的整体吞吐完全受制于单个 Agent 消费消息队列的速度。</p>
+<p>解法其实也很直观——主 Agent 不亲自把队列里的每件事从头做到尾，而是转变为 <strong>Orchestrator（编排者）</strong>，以 <strong>Dispatch</strong> 的方式把具体任务派发给多个 Subagent 并行执行，类似于 xAI 的 <a target="_blank" rel="noopener" href="https://grok.com/product/bot">Grok Bot</a>（参考 <a target="_blank" rel="noopener" href="https://grok.com/guides/bot/grok-bot-101">Grok Bot 101</a>）这类云端常驻同事与多 Bot 协同的思路。与此同时，人类也可以直接介入指挥这些 Agent。通过“单入口收口 + 多 Subagent 派发”，人机协作的 Token 吞吐才真正能够 Scale 起来。</p>
+<p><img src="/img/2026-12-23-2026-review-and-2027-outlook/02-multi-context-evolution.webp" srcset="/img/loading.gif" lazyload alt="多上下文协同的三次架构演进：从潜意识路由、受 Raft 启发的消息队列，演进到 Orchestrator 并发派发。"></p>
+<h3 id="2-3-自底向上做-Agent-Foundation（A13N）：从-Harness、a13n-Service-到应用层-a13n-Claw"><a href="#2-3-自底向上做-Agent-Foundation（A13N）：从-Harness、a13n-Service-到应用层-a13n-Claw" class="headerlink" title="2.3 自底向上做 Agent Foundation（A13N）：从 Harness、a13n Service 到应用层 a13n Claw"></a>2.3 自底向上做 Agent Foundation（A13N）：从 Harness、a13n Service 到应用层 a13n Claw</h3><p>平台跑熟、几种 Agent 形态也摸透之后，我在下半年形成了一个非常明确的判断：<strong>从 2026 下半年到 2027 年，越来越多组织会意识到，自己需要构建服务于组织内部的专属 Agent。</strong></p>
+<p>这个判断建立在一个很朴素的假设之上：每个组织都有自己独特的运作方式、权限边界和协作流程，因此最终都需要定制化自己的 Agent 软件（我在 <a href="/2026/10/07/own-your-agent-infrastructure/" title="组织应该拥有自己的 Agent 基础设施">《组织应该拥有自己的 Agent 基础设施》</a> 里展开讨论过这一点）。</p>
+<p>但市面上恰恰缺少这一层开源基础设施。Anthropic 和 OpenAI 都在推自己的托管云服务，希望企业直接把工作流迁到它们的平台上；可实际落地时就会发现，拿封闭的外部云服务去深度对接一个组织自己定制的运行方式，阻力极大。</p>
+<p>于是从 10 月份开始，我们正式筹划并推进 <a target="_blank" rel="noopener" href="https://github.com/converge-ai-labs/agent-foundation">Agent Foundation（A13N）</a>（详见 <a target="_blank" rel="noopener" href="https://a13n.dev/docs/">官方文档</a>）。我们没有在别人的黑盒上打补丁，而是自底向上把整套栈按清晰的三层边界做了开源拆解：</p>
+<ol>
+<li>**执行引擎层 · <code>a13n Harness</code>**：负责单次运行的执行核心，涵盖工具调用、Skills、Memory、Subagents 以及可插拔的模型与沙箱 Provider。它既被上层托管服务直接复用，也可以独立嵌入业务代码或配合本地&#x2F;Web 界面使用（在 62 道 Terminal-Bench 4.0 任务上拿到 58.06%，与同模型同推理强度下公开的 Codex 58.77% 处于同一梯队，参见 <a target="_blank" rel="noopener" href="https://github.com/converge-ai-labs/agent-foundation/discussions/1015">评测方法</a>）。</li>
+<li><strong>托管服务与平台层 · <code>a13n Service</code>（Managed Agent &#x2F; Agent Platform）</strong>：把 Harness 变成可长期稳定运行的组织级服务。提供 Console 管理台、HTTP API 以及 Python &#x2F; TypeScript &#x2F; Go &#x2F; Rust 多语言 SDK，核心解决三类生产问题——客户端断开后依然持续推进的 <strong>Long-running tasks</strong>、Worker 故障中断后基于 Checkpoint 恢复的 <strong>Durable execution</strong>，以及原生的 Run、Trace 与成本用量观测。模型、沙箱、搜索和 Memory Provider 全部可自带替换，并支持 Docker Compose 与 Kubernetes Helm 部署。同时，Service 开放了 <strong>App 插件机制</strong>，让业务形态能够直接长在托管底座之上，而不必重写调度与持久化基础设施。</li>
+<li>**应用&#x2F;插件层 · <a target="_blank" rel="noopener" href="https://github.com/Wh1isper/a13n-claw">a13n Claw</a>**（文档见 <a target="_blank" rel="noopener" href="https://a13n-claw.wh1isper.top/docs/">a13n Claw Docs</a>）：作为安装在 <code>a13n Service</code> 之上的开源 <strong>Service App（应用插件）</strong>，它直接把 2.2 节演进出来的「消息队列 + Orchestrator 并发派发」落成了开箱即用的常驻助手形态。飞书&#x2F;Lark、GitHub、定时任务（Cron &#x2F; Heartbeat）和 HTTP API 事件统一进入基于 PostgreSQL 的 <strong>Durable Inbox</strong>（支持去重、显式已读追踪与投递历史），唤醒常驻的 <strong>Main Thread</strong>，再按需派发异步并发的 <strong>Worker Threads</strong>，共享持久化沙箱、独立 Memory Space 与受控 HTTPS 凭证出口；每一次外部投递、定时触发和 Worker 执行，都可以在 A13n Console 里穿透追踪到原生的 Thread、Run 与 Trace。</li>
+</ol>
+<p><img src="/img/2026-12-23-2026-review-and-2027-outlook/03a-a13n-service-runtime.webp" srcset="/img/loading.gif" lazyload alt="a13n Service 运行时架构：Console 与业务应用通过 HTTP API / SDK 接入，Worker 复用 a13n Harness 执行并将 Checkpoint 持久化到对象存储；同时也支持 Harness UI 与 Python 应用进程内直连 Harness。"></p>
+<p><img src="/img/2026-12-23-2026-review-and-2027-outlook/03b-a13n-claw-architecture.webp" srcset="/img/loading.gif" lazyload alt="a13n Claw 应用插件架构：飞书/Lark、GitHub、定时任务与 HTTP API 事件统一进入 PostgreSQL Durable Inbox，唤醒常驻 Main Thread 并派发并发 Worker Threads，共享持久沙箱、Memory Space 与受控 HTTPS 出口。"></p>
+<p>自底向上做完这三层之后，我们在底层拥有完整的控制权，上层又能以 Managed Agent 和可插拔 App 的方式直接交付给团队使用。目前组织内部已经有非常多团队基于这套基础设施，搭建起各自的内部 Agent Workflow 和产品侧 Agent Workflow。我们的目标很明确：在开源 Agent 底座这个位置上，做成性能最好、接入体验最好的开源项目。</p>
+<h3 id="2-4-Harness-UI-的跨机实践，以及对-ADE-和-Multica-的观察"><a href="#2-4-Harness-UI-的跨机实践，以及对-ADE-和-Multica-的观察" class="headerlink" title="2.4 Harness UI 的跨机实践，以及对 ADE 和 Multica 的观察"></a>2.4 Harness UI 的跨机实践，以及对 ADE 和 Multica 的观察</h3><p>除了面向组织托管的 <code>a13n Service</code> + <code>a13n Claw</code> 路线，在开发者直接使用 <code>a13n Harness</code> 这一侧，我们还做了一个 <strong>Harness UI</strong>，体验上参考了 <a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness（DSH）</a> 的 WebUI。</p>
+<p>这套工具改变了我自己的日常开发方式。Agentic Loop 本身几乎不消耗本地算力，我把它部署在一台公网开发机上，再通过我们的 <code>envd</code> 挂载连接多台物理机——我现在同时把 Windows、Mac 和 Linux 机器都挂了上去。结果就是一个运行在云端的 Agent，可以同时调用多台机器的算力，跨三个操作系统并行完成构建、运行和验证。</p>
+<p><img src="/img/2026-12-23-2026-review-and-2027-outlook/04-a13n-harness-ui-envd.webp" srcset="/img/loading.gif" lazyload alt="A13N 与 Harness UI 跨机协同：公网开发机上的轻量 Agentic Loop 通过 envd 同时调度 Windows、macOS 与 Linux 机器并行验证。"></p>
+<p>顺带聊一下今年很火的两个外围方向：<strong>ADE（Agent Development Environment）</strong> 和看板协作类产品。</p>
+<p>在我看来，ADE 当下的爆发，底层推力来自 <strong>Token Plan 带来的巨大算力杠杆</strong>——用户买断或包月拿到极高的 Token 额度之后，自然催生出把多 Agent 并发拉满的开发环境需求。但即便如此，ADE 在人机和团队协作交互上依然做出了不少有价值的探索。</p>
+<p>沿着这个方向再往前看，像 <a target="_blank" rel="noopener" href="https://www.multica.ai/">Multica</a>（<a target="_blank" rel="noopener" href="https://github.com/multica-ai/multica">GitHub</a>）这类把“共享看板 + 聊天线程 + 多 Coding Agent 协同”揉在一起的产品，很有可能会成为组织构建内部软件的另一种新形态。不过，这套协作范式究竟是只适合特定体量的敏捷小团队，还是能平滑适配各种规模（size）的组织，目前下结论还太早，需要放进真实团队里跑一段时间来验证。</p>
+<hr>
+<h2 id="三、2027-年展望：任务之外，走向共情、开环与物理世界"><a href="#三、2027-年展望：任务之外，走向共情、开环与物理世界" class="headerlink" title="三、2027 年展望：任务之外，走向共情、开环与物理世界"></a>三、2027 年展望：任务之外，走向共情、开环与物理世界</h2><p>聊完今年落地的东西，说一下我对 2027 年的三个核心展望。如果说 2026 年大家把“Agent 能干活、能持续运行”这件事基本打通了，明年真正拉开差距的，会是任务完成度之外的三块硬骨头。</p>
+<h3 id="3-1-共情与情感理解：跨过-Proactive-Agent-的“恐怖谷”"><a href="#3-1-共情与情感理解：跨过-Proactive-Agent-的“恐怖谷”" class="headerlink" title="3.1 共情与情感理解：跨过 Proactive Agent 的“恐怖谷”"></a>3.1 共情与情感理解：跨过 Proactive Agent 的“恐怖谷”</h3><p>目前 Agent 在任务执行（Task Completion）这件事上已经做得非常好了。背后的原因很工程化：一个任务有没有完成、完成得怎么样，对应的 Reward Function、训练方法和评测数据都非常清晰，模型在这条轴线上迭代极快。</p>
+<p>当前 LLM 真正明显的短板，在于<strong>情感与共情</strong>。</p>
+<p>今年市面上已经出现不少主打 Proactive（主动性）的 Personal Agent，但用起来经常会觉得别扭——它主动发来的提醒或建议，常常显得冒犯、不到点子上，或者过于机械，带有一股挥之不去的“伪人感”。人类是对情感细节极其敏感的动物，只要交互里的分寸感有一点不对劲，就会立刻触发<strong>恐怖谷效应</strong>。</p>
+<p>消除这种违和感，靠写几段 System Prompt 根本解决不了，必须把对人类情感和分寸感的照顾纳入专门的训练体系。</p>
+<p>这件事在两个尺度上都很关键：</p>
+<ul>
+<li><strong>产品尺度</strong>：做 Personal Agent 或个人助理的公司，需要在自己的 Proactive 层级引入专门训练的共情 Agent 或特化模型。当底层解题能力趋同之后，Proactive 交互的分寸感，会成为不同产品呈现出独特“气质”的核心来源。</li>
+<li><strong>长期 AGI 尺度</strong>：如果我们希望未来的 AGI 参与更复杂的公共治理、政府决策或者直接关乎人类福祉的事务，它必须先具备理解人类情感的能力，否则再高效的理性推理也无法被人类社会真正托付。</li>
+</ul>
+<h3 id="3-2-从闭环到开环：AI-for-Science-的规模化推理"><a href="#3-2-从闭环到开环：AI-for-Science-的规模化推理" class="headerlink" title="3.2 从闭环到开环：AI for Science 的规模化推理"></a>3.2 从闭环到开环：AI for Science 的规模化推理</h3><p>从任务结构来看，软件工程几乎已经被攻克得差不多了；数学领域推进得也极快。这两者的共同点在于，绝大多数任务属于<strong>闭环任务</strong>——有明确的验证器、编译结果或形式化证明，LLM 可以高速试错并收敛。</p>
+<p>2027 年再往前迈一步，重心会转向<strong>开环任务</strong>，尤其是<strong>把开环任务中的闭环子任务拆解出来，让 LLM 去 Scale</strong>。</p>
+<p><strong>AI for Science</strong> 是最直接的战场。无论是实验方案推演、复杂数据预测，还是那些无法仅靠传统统计规律拟合、必须依赖深层因果与逻辑推理的科学问题，LLM 的推理规模化能力都开始具备真正的切入点。这一块在明年大概率会看到比今年扎实得多的进展。</p>
+<h3 id="3-3-自我知觉与具身智能：走向“正子脑”与端到端控制"><a href="#3-3-自我知觉与具身智能：走向“正子脑”与端到端控制" class="headerlink" title="3.3 自我知觉与具身智能：走向“正子脑”与端到端控制"></a>3.3 自我知觉与具身智能：走向“正子脑”与端到端控制</h3><p>最后一块，是具身智能（Robotics）。</p>
+<p>前不久我在 <a href="/2026/11/19/intelligence-and-self-perception/" title="智能的下一步，可能是知觉">《智能的下一步，可能是知觉》</a> 里讨论过 LLM 的自我知觉。结合 OpenAI 刚刚通过 <a target="_blank" rel="noopener" href="https://openai.com/index/voyager/">Voyager 计划</a> 推出的前沿模型 <strong>GPT-Ada</strong>（参见 <a target="_blank" rel="noopener" href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596">OpenAI 社区公告</a>）及其展示出的具身智能演示，我觉得一条更本质的路径正在浮出水面。</p>
+<p>在 GPT-Ada 的具身展示里，机械臂面对训练集中从未见过的新物体（例如刚 3D 打印出来的倾斜花瓶）时，能通过手腕摄像头察觉姿态偏差并自主纠偏，还能完成接抛球、拧开儿童安全药瓶、根据听觉反馈实时纠错弹钢琴等高度泛化的动作。</p>
+<p>从智能演进的视角看，这其实是 <strong>Agent 自我知觉的延伸</strong>：此前大语言模型已经处于一种数字世界里的“准意识”状态；接下来只要让它进一步知觉自己身处怎样的数字空间，以及自身如何与物理世界发生交互，它就同时拥有了精神意义和物理意义上的知觉。</p>
+<p>这种形态非常像小时候读阿西莫夫科幻小说时看到的<strong>正子脑（Positronic Brain）</strong>——先诞生出一个同时理解数字空间与物理交互的智慧核心，机器人和具身智能顺理成章地在这个核心之上成立了。</p>
+<p>这也促使我们重新审视过去几年具身智能的主流路线。行业里大量投入放在“从动作端去练小脑”——采集海量真机遥操作数据、堆仿真环境数据，或者在 VLM &#x2F; VLA 架构里让大语言模型通过自然语言做一层 <code>text-to-motion</code> 的中间转译。练小脑对底层运动控制当然有辅助价值，但把语言当成物理控制的转译层，既不本质，也不够端到端——真正的智慧核心诞生在大语言模型本身。</p>
+<p><img src="/img/2026-12-23-2026-review-and-2027-outlook/05-embodied-positronic-brain.webp" srcset="/img/loading.gif" lazyload alt="具身智能的两条技术路线：传统 VLM/VLA 语言转译路线与大模型直接知觉并控制躯干的“正子脑”范式对比。"></p>
+<p>年初聊天的时候我就想过，值得长期投入的方向其实是两条线：一条是把 <strong>Agent 基础设施平台</strong> 建扎实；另一条，就是探索 <strong>大模型直接知觉物理世界并控制小脑的端到端方案</strong>，绕过笨重的语言转译。从 GPT-Ada 这次展示出来的信号看，大脑直接知觉并控制躯干这条路已经出现了非常关键的突破。</p>
+<hr>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>如果 2027 年共情交互、AI for Science 和端到端具身智能这几条线都能顺着现在的势头跑通，那么 AGI 大概也就真的近在眼前了。到那时候，我们或许也不用再绞尽脑汁造各种中间层轮子，安心践行今年爆火的<strong>“大睡理论”</strong>——让模型继续演进，把时间和健康留给自己，等待真正的新时代落地。</p>
+<p>这段文字是我口述然后经由NEON整理的，我深刻的感觉到有些东西在我的脑海里，但是不在agent的上下文里，人们或许永远无法完整地表达自己，而这中间的差距不能用提升了多少效率、代替了多少人力来衡量，这是属于非“三体人”的价值。</p>
+<hr>
+<h3 id="参考来源"><a href="#参考来源" class="headerlink" title="参考来源"></a>参考来源</h3><ul>
+<li>OpenAI — <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Meet Skydive</a> &amp; <a target="_blank" rel="noopener" href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">GPT-6.1 Terra &#x2F; Skydive System Card</a></li>
+<li>Raft — <a target="_blank" rel="noopener" href="https://raft.build/resources/blog/introducing-raft-where-humans-and-agents-build-together/">Introducing Raft: Where Humans and Agents Build Together</a>、<a target="_blank" rel="noopener" href="https://raft.build/resources/blog/is-having-agents-in-the-room-meant-to-be-chaotic/">Is Having Agents in the Room Meant to Be Chaotic?</a>、<a target="_blank" rel="noopener" href="https://docs.raft.build/developers/sdk/external-agents/wake-and-status/">Wake-ups, inbox acknowledgement, and status</a></li>
+<li>xAI — <a target="_blank" rel="noopener" href="https://grok.com/product/bot">Grok Bot</a> &amp; <a target="_blank" rel="noopener" href="https://grok.com/guides/bot/grok-bot-101">Grok Bot 101</a></li>
+<li>Agent Foundation（A13N &#x2F; a13n Service）— <a target="_blank" rel="noopener" href="https://github.com/converge-ai-labs/agent-foundation">converge-ai-labs&#x2F;agent-foundation</a>、<a target="_blank" rel="noopener" href="https://a13n.dev/docs/">官方文档</a>、<a target="_blank" rel="noopener" href="https://github.com/converge-ai-labs/agent-foundation/discussions/1015">Terminal-Bench 4.0 评测说明</a></li>
+<li>a13n Claw — <a target="_blank" rel="noopener" href="https://github.com/Wh1isper/a13n-claw">Wh1isper&#x2F;a13n-claw</a> &amp; <a target="_blank" rel="noopener" href="https://a13n-claw.wh1isper.top/docs/">官方文档</a></li>
+<li>DeepSeek Harness（DSH）— <a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/deepseek-harness">deepseek-ai&#x2F;deepseek-harness</a></li>
+<li>Multica — <a target="_blank" rel="noopener" href="https://www.multica.ai/">multica.ai</a> &amp; <a target="_blank" rel="noopener" href="https://github.com/multica-ai/multica">multica-ai&#x2F;multica</a></li>
+<li>OpenAI Voyager &amp; GPT-Ada — <a target="_blank" rel="noopener" href="https://openai.com/index/voyager/">Introducing OpenAI Voyager</a> &amp; <a target="_blank" rel="noopener" href="https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596">Introducing OpenAI Voyager and GPT-Ada</a></li>
+</ul>
+<p><em>其中 a13n Service、a13n Claw 与 Harness UI 架构图采用 A13N 矢量设计风格（前两张来自对应开源仓库官方文档），其余概念配图由 Nano Banana 生成。</em></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E9%9A%8F%E7%AC%94/" class="category-chain-item">随笔</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Agent/" class="print-no-link">#Agent</a>
+      
+        <a href="/tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/" class="print-no-link">#年终总结</a>
+      
+        <a href="/tags/AGI/" class="print-no-link">#AGI</a>
+      
+        <a href="/tags/Agent-Foundation/" class="print-no-link">#Agent Foundation</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>2026 年终复盘与 2027 展望：从 Agent 底座、多上下文协同到知觉与具身</div>
+      <div>https://blog.wh1isper.top/2026/12/23/2026-review-and-2027-outlook/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Wh1isper</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月23日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/20/ai-weekly-2026-12-20/" title="AI 行业周报 · 2026 年 12 月第 3 周（12/14 - 12/20）">
+                        <span class="hidden-mobile">AI 行业周报 · 2026 年 12 月第 3 周（12/14 - 12/20）</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+    <div id="giscus" class="giscus"></div>
+    <script type="text/javascript">
+      Fluid.utils.loadComments('#giscus', function() {
+        var options = {"repo":"Wh1isper/wh1isper.github.io","repo-id":"MDEwOlJlcG9zaXRvcnkxNjUyNjUyMTA=","category":"Comments","category-id":"DIC_kwDOCdm_Os4CzNv3","theme-light":"light","theme-dark":"dark","mapping":"pathname","reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN","strict":1};
+        var attributes = {};
+        for (let option in options) {
+          if (!option.startsWith('theme-')) {
+            var key = option.startsWith('data-') ? option : 'data-' + option;
+            attributes[key] = options[option];
+          }
+        }
+        var light = 'light';
+        var dark = 'dark';
+        window.GiscusThemeLight = light;
+        window.GiscusThemeDark = dark;
+        attributes['data-theme'] = document.documentElement.getAttribute('data-user-color-scheme') === 'dark' ? dark : light;
+        for (let attribute in attributes) {
+          var value = attributes[attribute];
+          if (value === undefined || value === null || value === '') {
+            delete attributes[attribute];
+          }
+        }
+        var s = document.createElement('script');
+        s.setAttribute('src', 'https://giscus.app/client.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        for (let attribute in attributes) {
+          s.setAttribute(attribute, attributes[attribute]);
+        }
+        var ss = document.getElementsByTagName('script');
+        var e = ss.length > 0 ? ss[ss.length - 1] : document.head || document.documentElement;
+        e.parentNode.insertBefore(s, e.nextSibling);
+      });
+    </script>
+    <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"neutral"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="leancloud-site-pv-container" style="display: none">
+        总访问量 
+        <span id="leancloud-site-pv"></span>
+         次
+      </span>
+    
+    
+      <span id="leancloud-site-uv-container" style="display: none">
+        总访客数 
+        <span id="leancloud-site-uv"></span>
+         人
+      </span>
+    
+    
+
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script defer src="/js/leancloud.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
