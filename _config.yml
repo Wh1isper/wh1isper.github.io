@@ -44,6 +44,8 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - "googlec5a2a89a2b347b1d.html"
+  - "_headers"
+  - "robots.txt"
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -106,6 +108,7 @@ pagination_dir: page
 # Include / Exclude file(s)
 ## include:/exclude: options only apply to the 'source/' folder
 include:
+  - "_headers"
 exclude:
 ignore:
 
@@ -114,19 +117,12 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: fluid
 
-# Deployment
-## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: git
-  repo: git@github.com:Wh1isper/wh1isper.github.io.git
-  branch: gh-pages
-
-# Sitemap for SEO
+# Sitemap for SEO (posts, home, and about only; taxonomy/archive pages are noindex)
 sitemap:
   path: sitemap.xml
   rel: false
-  tags: true
-  categories: true
+  tags: false
+  categories: false
 
 # RSS / Atom feed
 feed:
@@ -154,7 +150,3 @@ post:
       awl: 2
       wpm: 60
       format: "{} 分钟"
-    views: # 浏览量计数
-      enable: true
-      source: "leancloud"
-      format: "{} 次"

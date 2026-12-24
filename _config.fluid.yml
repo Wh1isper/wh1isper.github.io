@@ -241,7 +241,7 @@ custom_css:
 # 网页访问统计
 # Analysis of website visitors
 web_analytics:  # 网页访问统计
-  enable: true
+  enable: false
 
   # 遵循访客浏览器"请勿追踪"的设置，如果开启则不统计其访问
   # Follow the "Do Not Track" setting of the visitor's browser
@@ -279,11 +279,11 @@ web_analytics:  # 网页访问统计
   # LeanCloud 计数统计，可用于 PV UV 展示，如果 `web_analytics: enable` 没有开启，PV UV 展示只会查询不会增加
   # LeanCloud count statistics, which can be used for PV UV display. If `web_analytics: enable` is false, PV UV display will only query and not increase
   leancloud:
-    app_id: UxmZ2XxzB27R72DeVnkWCjqQ-gzGzoHsz
-    app_key: HpkitfFmB6ANUfvUkWOqP43C
+    app_id:
+    app_key:
     # REST API 服务器地址，国际版不填
     # Only the Chinese mainland users need to set
-    server_url: https://uxmz2xxz.lc-cn-n1-shared.com
+    server_url:
     # 统计页面时获取路径的属性
     # Get the attribute of the page path during statistics
     path: window.location.pathname
@@ -431,7 +431,7 @@ footer:
   # 展示网站的 PV、UV 统计数
   # Display website PV and UV statistics
   statistics:
-    enable: true
+    enable: false
 
     # 统计数据来源，使用 leancloud 需要设置 `web_analytics: leancloud` 中的参数；使用 busuanzi 不需要额外设置，但是有时不稳定，另外本地运行时 busuanzi 显示统计数据很大属于正常现象，部署后会正常
     # Data source. If use leancloud, you need to set the parameter in `web_analytics: leancloud`
@@ -1061,44 +1061,44 @@ static_prefix:
   internal_css: /css
   internal_img: /img
 
-  anchor: https://lib.baomitu.com/anchor-js/4.3.1/
+  anchor: https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.3.1/
 
-  github_markdown: https://lib.baomitu.com/github-markdown-css/4.0.0/
+  github_markdown: https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/4.0.0/
 
-  jquery: https://lib.baomitu.com/jquery/3.6.4/
+  jquery: https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/
 
-  bootstrap: https://lib.baomitu.com/twitter-bootstrap/4.6.1/
+  bootstrap: https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/
 
-  prismjs: https://lib.baomitu.com/prism/1.29.0/
+  prismjs: https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/
 
-  tocbot: https://lib.baomitu.com/tocbot/4.20.1/
+  tocbot: https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.20.1/
 
-  typed: https://lib.baomitu.com/typed.js/2.0.12/
+  typed: https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/
 
-  fancybox: https://lib.baomitu.com/fancybox/3.5.7/
+  fancybox: https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/
 
-  nprogress: https://lib.baomitu.com/nprogress/0.2.0/
+  nprogress: https://cdnjs.cloudflare.com/ajax/libs/nprogress/0.2.0/
 
-  mathjax: https://lib.baomitu.com/mathjax/3.2.2/
+  mathjax: https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/
 
-  katex: https://lib.baomitu.com/KaTeX/0.16.2/
+  katex: https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.2/
 
   busuanzi: https://busuanzi.ibruce.info/busuanzi/2.3/
 
-  clipboard: https://lib.baomitu.com/clipboard.js/2.0.11/
+  clipboard: https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/
 
-  mermaid: https://lib.baomitu.com/mermaid/8.14.0/
+  mermaid: https://cdnjs.cloudflare.com/ajax/libs/mermaid/8.14.0/
 
-  valine: https://lib.baomitu.com/valine/1.5.1/
+  valine: https://cdnjs.cloudflare.com/ajax/libs/valine/1.5.1/
 
-  waline: https://cdn.staticfile.org/waline/2.15.5/
+  waline: https://cdn.jsdelivr.net/npm/@waline/client@2.15.5/dist/
 
-  gitalk: https://lib.baomitu.com/gitalk/1.8.0/
+  gitalk: https://cdnjs.cloudflare.com/ajax/libs/gitalk/1.8.0/
 
-  disqusjs: https://lib.baomitu.com/disqusjs/1.3.0/
+  disqusjs: https://cdnjs.cloudflare.com/ajax/libs/disqusjs/1.3.0/
 
-  twikoo: https://lib.baomitu.com/twikoo/1.6.8/
+  twikoo: https://cdnjs.cloudflare.com/ajax/libs/twikoo/1.6.8/
 
-  discuss: https://lib.baomitu.com/discuss/1.2.1/
+  discuss: https://cdnjs.cloudflare.com/ajax/libs/discuss/1.2.1/
 
-  hint: https://lib.baomitu.com/hint.css/2.7.0/
+  hint: https://cdnjs.cloudflare.com/ajax/libs/hint.css/2.7.0/
