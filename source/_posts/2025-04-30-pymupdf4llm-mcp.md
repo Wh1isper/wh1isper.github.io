@@ -1,8 +1,9 @@
 ---
 layout: post
-title: pymupdf4llm-mcp - Best pdf2llm mcp for your agent
+title: "pymupdf4llm-mcp: PDF-to-Markdown MCP Server for LLM Agents"
+lang: en
 subtitle: pymupdf4llm-mcp - Best pdf2llm mcp for your agent
-description: 介绍pymupdf4llm-mcp工具，一个为LLM Agent提供高质量PDF解析能力的MCP服务器，支持完整文本提取和图片定位。
+description: How pymupdf4llm-mcp converts PDFs to structured Markdown and image context for LLM agents via Model Context Protocol (MCP), with uv installation and client setup.
 date: 2025-04-30
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg

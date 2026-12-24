@@ -237,4 +237,6 @@ flowchart TB
 
 上述实践来自 [ya-agent-sdk](https://github.com/Wh1isper/ya-agent-sdk)（[PR #39](https://github.com/Wh1isper/ya-agent-sdk/pull/39)），ya-agent-sdk是我积极维护的agent-sdk，用于原型创建和研究。构建于[Pydantic AI](https://github.com/pydantic/pydantic-ai)之上，希望提供SOTA的上下文管理和开发体验。
 
+如果希望在动态按需发现工具的同时保持工具列表固定以保护 Prompt Cache，可以继续阅读下一篇：[Agent 工具代理：不改变工具列表的 Tool Search](/2026/03/12/tool-proxy-for-agents/)。
+
 关注本站 RSS，我会持续分享 Agent 构建过程中的架构思路和工程实践。

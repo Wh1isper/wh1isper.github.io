@@ -39,7 +39,7 @@ category:
 
 TODO工具最好的地方在于，让用户在使用的过程中成长。通过TODO工具，非技术人员可以了解到Agent对问题的拆解，从而学习到软件开发、架构设计等领域的知识。也许AI会有幻觉做出错误的编码或设计，但用户可以通过进一步地交互，和AI一起解决问题。这为非技术用户构建了一种在使用中学习的可能性，这是以前的工具类产品所不具有的特性。
 
-上个月我曾[讨论](https://blog.wh1isper.top/2025/06/07/2025-06-08-agi-product-design/)了AGI的产品设计，从端到端的来看，“让用户在使用中成长”可能是最重要的设计理念，这比过去美观的界面、易用的UI又或者是更高的付费转化率更为重要。这代表了AI智能的被驱动程度，而在这过程中人类输入-AI输出的方差，或许能够成为“场景为王”的强化学习下半场中重要的数据资产。
+上个月我曾[讨论](/2025/06/08/agi-product-design/)了AGI的产品设计，从端到端的来看，“让用户在使用中成长”可能是最重要的设计理念，这比过去美观的界面、易用的UI又或者是更高的付费转化率更为重要。这代表了AI智能的被驱动程度，而在这过程中人类输入-AI输出的方差，或许能够成为“场景为王”的强化学习下半场中重要的数据资产。
 
 # Ergonomics in Agent Design
 
@@ -65,4 +65,4 @@ Not only our product managers and most active users, but also most technical per
 
 The best aspect of the TODO tool is that it enables users to grow through usage. Through the TODO tool, non-technical personnel can understand the Agent's problem decomposition, thereby learning knowledge in areas such as software development and architectural design. AI might have hallucinations leading to incorrect coding or design, but users can work with AI to solve problems through further interaction. This creates a possibility for non-technical users to learn through usage, which is a characteristic that previous tool-based products didn't possess.
 
-Last month I [discussed](https://blog.wh1isper.top/2025/06/07/2025-06-08-agi-product-design/) AGI product design. From an end-to-end perspective, "enabling users to grow through usage" might be the most important design philosophy, more important than past beautiful interfaces, user-friendly UI, or higher paid conversion rates. This represents the degree to which AI intelligence is driven, and the variance in human input-AI output during this process might become an important data asset in the second half of "scenario-driven" reinforcement learning.
+Last month I [discussed](/2025/06/08/agi-product-design/) AGI product design. From an end-to-end perspective, "enabling users to grow through usage" might be the most important design philosophy, more important than past beautiful interfaces, user-friendly UI, or higher paid conversion rates. This represents the degree to which AI intelligence is driven, and the variance in human input-AI output during this process might become an important data asset in the second half of "scenario-driven" reinforcement learning.

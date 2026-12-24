@@ -1,6 +1,7 @@
 ---
 layout: post
 title: 智能的下一步，可能是知觉
+description: 从大语言模型（LLM）「知道自己知道」的二阶认知出发，区分对题目难度的判断与对自身不确定性的觉察，探讨 AI 智能演进中的窄义知觉与自我校准能力。
 date: 2026-11-19
 author: Wh1isper
 category:

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: MCP and AIOS Notes
+title: MCP 协议与 AIOS 思考：Agent 数据互联的依赖倒置
 subtitle: MCP and AIOS Notes
-description: 解析MCP协议如何实现Agent系统的数据互联，以及AIOS自进化的Meta Agent方案探索。
+description: 解析 Model Context Protocol（MCP）如何通过依赖倒置打破封闭 Function Call 限制，实现 AI Agent 与外部数据源的标准化互联，并探讨 AIOS 自进化路径。
 date: 2025-02-21
 author: Wh1isper # 作者
 banner_img: /img/post-bg-coffee.jpeg

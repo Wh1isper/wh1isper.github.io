@@ -1,8 +1,9 @@
 ---
 layout: post
-title: 🔧Build API Gateway with OpenResty
+title: Building an API Gateway with OpenResty and Lua (Architecture Notes)
+lang: en
 subtitle: Build API Gateway with OpenResty(in lua)
-description: 详解如何使用OpenResty和Lua构建API网关，实现微服务架构下的用户认证集中处理。
+description: Architecture notes on building a lightweight microservices API gateway with OpenResty and Lua for centralized authentication and request routing (WIP).
 date: 2024-11-04
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg

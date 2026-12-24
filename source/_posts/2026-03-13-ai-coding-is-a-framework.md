@@ -1,8 +1,8 @@
 ---
 layout: post
-title: AI Coding is a framework, and...
+title: AI Coding 本质上是一个框架：抽象泄漏、复杂度守恒与工程师控制权
 subtitle: AI Coding is a framework, and...
-description: 从框架的视角审视AI编程：自然语言即API，抽象必然泄漏，复杂度只能搬运不能消灭，以及这对程序员意味着什么
+description: 从软件框架视角审视 AI 编程与 Coding Agent：自然语言即框架 API，抽象必然泄漏、复杂度只能转移无法消灭，讨论工程师如何保持对系统结构的掌控。
 date: 2026-03-13
 author: Wh1isper
 banner_img: /img/post-bg-coffee.jpeg

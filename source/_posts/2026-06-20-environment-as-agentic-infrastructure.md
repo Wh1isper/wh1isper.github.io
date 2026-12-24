@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Environment as Agentic Infrastructure
+title: 把 Environment 从 Agent 中拆出来：工作区的状态、权限与协作基础设施
 subtitle: 把 Environment 从 Agent 中拆出来
-description: 重新讨论 Agent 架构中 Environment 的位置：它不只是工具运行时或沙箱，而是带版本、权限、协作消息总线和多协议接口的独立协作实体。
+description: 重新界定 AI Agent 架构中 Environment 的边界：它不只是代码沙箱或工具运行时，而是具备版本控制、权限隔离、协作消息总线与 ACP 多协议接口的独立工作区基础设施。
 date: 2026-06-20 10:00
 author: Wh1isper
 banner_img: /img/post-bg-unix-linux.jpg
@@ -16,7 +16,7 @@ category:
     - AI Engineering
 ---
 
-> 之前在 [Environment as Dependency Inversion](/2026/01/20/2026-01-20-environment-as-dependency-inversion/) 里，我讨论的是 Agent SDK 内部的 Environment 抽象：Agent 和 Tool 不直接依赖 Local/Docker 这类实现，而是依赖 FileOperator、Shell、Environment 这样的接口。现在看，这只是第一层依赖倒置。更关键的问题不在 SDK 内部，而在系统边界：Environment 不应该只是 Agent 的依赖项，它应该成为一个独立实体。
+> 之前在 [Environment as Dependency Inversion](/2026/01/20/environment-as-dependency-inversion/) 里，我讨论的是 Agent SDK 内部的 Environment 抽象：Agent 和 Tool 不直接依赖 Local/Docker 这类实现，而是依赖 FileOperator、Shell、Environment 这样的接口。现在看，这只是第一层依赖倒置。更关键的问题不在 SDK 内部，而在系统边界：Environment 不应该只是 Agent 的依赖项，它应该成为一个独立实体。
 
 过去的思路大致是：Agent 需要工具，工具需要运行环境，所以我们抽象出 Environment。这个方向是对的，但仍然把 Environment 放在 Agent 内部看待：它像一个沙箱、一个运行时、一个工具集合，生命周期和语义都围绕某个 Agent 展开。
 

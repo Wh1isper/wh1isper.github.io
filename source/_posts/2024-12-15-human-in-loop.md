@@ -1,8 +1,9 @@
 ---
 layout: post
-title: Human in loop-prompt management and CMS
+title: Why Use a Headless CMS for Human-in-the-Loop Prompt Management
+lang: en
 subtitle: Human in loop-prompt management and CMS
-description: 探讨基于Headless CMS构建Prompt管理平台的思路，分析Strapi、Directus等选型。
+description: Why LLM teams can build human-in-the-loop prompt management on top of a Headless CMS, comparing Strapi, Directus, and schema flexibility trade-offs.
 date: 2024-12-15
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg

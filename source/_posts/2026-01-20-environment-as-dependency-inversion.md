@@ -1,8 +1,9 @@
 ---
 layout:     post
 title:      Environment as Dependency Inversion
+lang: en
 subtitle:   Rethinking Agent Architecture
-description: Exploring how the Environment abstraction in pai-agent-sdk implements dependency inversion, why this design embeds OS-centric assumptions, and how it shapes everything from tool implementation to context engineering.
+description: How the Environment abstraction in pai-agent-sdk applies dependency inversion, why it embeds OS-centric assumptions, and how it shapes tools and context engineering.
 date:       2026-01-20
 author:     Wh1isper
 banner_img: /img/post-bg-unix-linux.jpg

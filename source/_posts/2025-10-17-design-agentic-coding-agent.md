@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Design Agentic Coding Agent
+title: 云原生 Coding Agent 架构设计：Agentic Workflow、MCP 与异步工具调用
 subtitle: Design Agentic Coding Agent
-description: 探讨如何构建可扩展的云原生Coding Agent系统，分析Agentic Workflow设计理念，介绍基于MCP协议的Agent架构设计考量
+description: 探讨如何设计可扩展的云原生 Coding Agent：分析 Agentic Workflow、基于 MCP 的工具生态、异步工具调用与长任务执行，以及消息与运行环境同步机制。
 date: 2025-10-17
 author: Wh1isper
 banner_img: /img/post-bg-unix-linux.jpg

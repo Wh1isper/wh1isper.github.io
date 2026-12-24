@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Context Engineering-The Most Important Thing in Agent Development
+title: 上下文工程（Context Engineering）：压缩、任务拆分与评估
 subtitle: Context Engineering-The Most Important Thing in Agent Development
-description: 深入讲解Agent开发中最重要的上下文工程，涵盖上下文压缩、多Agent系统设计、LLM评估等核心议题。
+description: 深入解析 AI Agent 开发中的 Context Engineering（上下文工程）：涵盖上下文压缩（Compact Context）、角色型与任务型多 Agent 协作架构设计，以及 LLM Agent 评估方法。
 date: 2025-06-17
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg
@@ -24,7 +24,7 @@ category:
 
 ## What is Context Engineering
 
-前两个月我写了一篇[博客(Agent Design Note)](https://blog.wh1isper.top/2025/04/07/2025-04-08-agent-design-note/)记录我在设计Coding Agent中的一些重点，现在我想完整的阐述一下对其中Context Engineering的理解。我认为这或许是目前构建任何Agent最重要的内容。
+前两个月我写了一篇[博客(Agent Design Note)](/2025/04/08/agent-design-note/)记录我在设计Coding Agent中的一些重点，现在我想完整的阐述一下对其中Context Engineering的理解。我认为这或许是目前构建任何Agent最重要的内容。
 
 ## Key Points of Context Engineering
 
@@ -96,7 +96,7 @@ Anthropic（和我）比较倡导的方案是按照任务划分子Agent，从而
 
 ## What is Context Engineering
 
-Two months ago, I wrote a [blog post (Agent Design Note)](https://blog.wh1isper.top/2025/04/07/2025-04-08-agent-design-note/) documenting some key points in designing a Coding Agent. Now I want to provide a complete exposition of my understanding of Context Engineering, which I believe is perhaps the most important aspect of building any Agent today.
+Two months ago, I wrote a [blog post (Agent Design Note)](/2025/04/08/agent-design-note/) documenting some key points in designing a Coding Agent. Now I want to provide a complete exposition of my understanding of Context Engineering, which I believe is perhaps the most important aspect of building any Agent today.
 
 ## Key Points of Context Engineering
 

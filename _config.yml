@@ -98,7 +98,9 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## updated_option supports 'mtime', 'date', 'empty'
-updated_option: "mtime"
+# Use 'date' so CI checkouts do not stamp every post's lastmod/dateModified with build time.
+# Set explicit `updated:` in front matter only when making substantive content updates.
+updated_option: "date"
 
 # Pagination
 ## Set per_page to 0 to disable pagination

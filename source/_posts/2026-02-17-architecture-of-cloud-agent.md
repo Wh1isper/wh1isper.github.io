@@ -2,7 +2,7 @@
 layout: post
 title: 聊聊云上Agent的架构设计
 subtitle: 云上Agent的架构设计——计算负载、状态管理和安全性
-description: 本文将深入探讨云上Agent的架构设计，分析其核心组件和功能，以及如何实现高效的Agent系统。
+description: 云上 Agent 应该跑在用户的 VM 里，还是由平台挂载执行环境？从 Chatbot 到 Agent in VM、Agentic LLM API，比较计算负载、状态恢复和密钥隔离的取舍。
 date: 2026-02-17 21:54
 author: Wh1isper
 banner_img: /img/post-bg-unix-linux.jpg

@@ -1,34 +1,34 @@
 "use strict";
 
-// Inject <link rel="canonical"> into all pages
+// Inject <link rel="canonical"> into all pages with consistent percent-encoding
+// (preserving ASCII case and avoiding double-encoding) matching sitemap.xml & og:url.
 hexo.extend.filter.register("after_render:html", function (str, data) {
-  var config = hexo.config;
+  const config = hexo.config;
   if (!config.url) return str;
 
-  // Build canonical URL from config.url + page path
-  var url = config.url.replace(/\/$/, "");
-  var path = data.path || "";
+  const baseUrl = config.url.replace(/\/$/, "");
+  let path = String((data && data.path) || "").replace(/index\.html$/, "");
 
-  // Normalize path: remove trailing index.html
-  path = path.replace(/index\.html$/, "");
-
-  // Ensure path starts with /
   if (path && path[0] !== "/") {
     path = "/" + path;
   }
 
-  // Ensure trailing slash for directory-style URLs
   if (!path || path === "/") {
     path = "/";
   } else if (!path.match(/\.[a-zA-Z0-9]+$/)) {
-    // No file extension, treat as directory - ensure trailing slash
     path = path.replace(/\/?$/, "/");
   }
 
-  var canonical = url + path;
-  var tag = '<link rel="canonical" href="' + canonical + '">';
+  let normalizedPath = path;
+  try {
+    normalizedPath = encodeURI(decodeURI(path));
+  } catch (_) {
+    normalizedPath = encodeURI(path);
+  }
 
-  // Insert before </head>
+  const canonical = baseUrl + normalizedPath;
+  const tag = '<link rel="canonical" href="' + canonical + '">';
+
   if (str.indexOf('rel="canonical"') === -1) {
     str = str.replace("</head>", "  " + tag + "\n</head>");
   }
