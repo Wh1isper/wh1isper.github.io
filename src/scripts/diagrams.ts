@@ -3,17 +3,18 @@ import mermaid from 'mermaid';
 function configure() {
   const dark = document.documentElement.dataset.theme === 'dark';
   const styles = getComputedStyle(document.documentElement);
-  const color = (name: string) => styles.getPropertyValue(`--${name}`).trim();
-  const ink = color('ink'), gold = color('accent'), panel = color('panel'), card = color('card');
+  const token = (name: string) => styles.getPropertyValue(`--${name}`).trim();
+  const ink = token('ink'), gold = token('accent'), panel = token('panel'), card = token('card');
   mermaid.initialize({
     startOnLoad: false, theme: 'base', securityLevel: 'strict',
+    fontFamily: token('sans'),
     themeVariables: {
       darkMode: dark, background: card, primaryColor: panel, secondaryColor: dark ? '#303039' : '#f1e5ca',
-      tertiaryColor: color('paper'), primaryTextColor: ink, secondaryTextColor: ink, tertiaryTextColor: ink,
+      tertiaryColor: token('paper'), primaryTextColor: ink, secondaryTextColor: ink, tertiaryTextColor: ink,
       textColor: ink, nodeTextColor: ink, primaryBorderColor: gold, secondaryBorderColor: gold,
-      lineColor: color('link'), edgeLabelBackground: card, clusterBkg: color('paper'), clusterBorder: gold,
-      actorBkg: panel, actorBorder: gold, actorTextColor: ink, actorLineColor: color('faint'),
-      signalColor: color('link'), signalTextColor: ink, labelTextColor: ink, loopTextColor: ink,
+      lineColor: token('link'), edgeLabelBackground: card, clusterBkg: token('paper'), clusterBorder: gold,
+      actorBkg: panel, actorBorder: gold, actorTextColor: ink, actorLineColor: token('faint'),
+      signalColor: token('link'), signalTextColor: ink, labelTextColor: ink, loopTextColor: ink,
       noteBkgColor: panel, noteBorderColor: gold, noteTextColor: ink, fontSize: '16px',
     },
   });
