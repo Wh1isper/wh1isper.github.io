@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import Layout from '../components/Layout.astro';
 import Hood from '../components/Hood.astro';
-import { posts } from '../lib/blog';
+import { posts, readingMinutes } from '../lib/blog';
+import { readPoints } from '../lib/journal';
 import { day, taxonomySlug } from '../lib/routes';
 import katex from 'katex/dist/katex.min.css?url';
 import '../styles/prose.css';
@@ -17,11 +18,11 @@ export async function getStaticPaths() {
   })));
 }
 const { post, previous, next } = Astro.props;
-const { data, body = '' } = post.entry;
+const { data } = post.entry;
 const { Content, headings } = await render(post.entry);
 const outline = headings.filter(h => h.depth <= 3);
 const en = data.lang === 'en';
-const minutes = Math.max(1, Math.ceil((body.match(/\p{Script=Han}|[a-z0-9]+/giu) || []).length / (en ? 220 : 380)));
+const minutes = readingMinutes(post.entry);
 ---
 <Layout post={post} title={post.title} description={post.description}>
   {data.math && <link rel="stylesheet" href={katex} />}
@@ -44,7 +45,10 @@ const minutes = Math.max(1, Math.ceil((body.match(/\p{Script=Han}|[a-z0-9]+/giu)
     <div class="prose markdown-body"><Content /></div>
   </article>
   <section class="finish">
-    <div class="achievement flex items-center"><Hood />{en ? 'Achievement' : '成就达成'} <b>{en ? 'Long read complete' : '「读完长文」'}</b><i>+10</i></div>
+    <button class="achievement flex items-center" hidden aria-haspopup="dialog" aria-controls="journal"
+      data-path={post.path} data-section={post.section} data-featured={post.featured ? 'true' : 'false'}>
+      <Hood /><span>{en ? 'Reading' : '阅读进度'}</span><b>{en ? 'Finish this article' : '读完本篇'}</b><i>+{readPoints}</i>
+    </button>
     {previous && <div class="more"><span>{en ? 'Previous' : '上一篇'}</span><a href={previous.url}>{previous.title}</a></div>}
     {next && <div class="more"><span>{en ? 'Next' : '下一篇'}</span><a href={next.url}>{next.title}</a></div>}
     <div class="terms flex flex-wrap">{post.tags.map(tag => <a href={`/tags/${taxonomySlug(tag)}/`}>#{tag}</a>)}</div>

@@ -37,12 +37,11 @@ button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .shell { width: min(calc(100% - 72px), 740px); margin-inline: auto; }
 .reading :is(main, footer) { max-width: 720px; }
-header.line { height: 68px; border-bottom: 1px solid var(--edge); }
+header.line { position: relative; height: 68px; border-bottom: 1px solid var(--edge); }
 .brand { font: 600 19px/1 var(--serif); gap: 9px; letter-spacing: .01em; }
 .sig { width: 22px; height: 22px; color: var(--accent); flex: none; }
-.recalling .sig { animation: glow .8s ease-in-out; }
+.casting .sig { animation: glow .6s ease-in-out; }
 @keyframes glow { 50% { filter: drop-shadow(0 0 7px var(--accent)); transform: scale(1.15); } }
-#recall:not(:empty) { position: fixed; bottom: 5vh; left: 50%; transform: translateX(-50%); font-size: 13px; background: var(--ink); color: var(--paper); padding: 6px 14px; border-radius: 4px; }
 .line nav { gap: 30px; font-size: 14px; color: var(--copy); }
 .tools { gap: 23px; }
 .tools button { height: 32px; }
@@ -70,10 +69,10 @@ footer b { color: var(--link); font: 700 13px var(--mono); letter-spacing: 1px; 
 .list { padding-block: 10px; border-bottom: 1px solid var(--edge); }
 .row { min-height: 48px; gap: 15px; padding-block: 11px; align-items: flex-start; }
 .row a { font: 500 16px/1.55 var(--sans); overflow-wrap: anywhere; }
-.row time { margin-top: .16em; margin-left: auto; font: 13px/1.5 var(--mono); letter-spacing: .3px; color: var(--faint); flex: none; }
-.dot { margin-top: .62em; width: 6px; height: 6px; flex: none; border-radius: 50%; position: relative; background: currentColor; cursor: help; }
-.dot::before { content: ''; position: absolute; inset: -7px; }
-.dot:hover::after { position: absolute; z-index: 2; content: attr(aria-label); left: -4px; bottom: 17px; width: max-content; padding: 4px 9px; background: var(--ink); color: var(--paper); font: 12px/1.7 var(--sans); border-radius: 3px; }
+.row time { position: relative; margin-top: .16em; margin-left: auto; font: 13px/1.5 var(--mono); letter-spacing: .3px; color: var(--faint); flex: none; }
+.dot { margin-top: .62em; width: 6px; height: 6px; flex: none; border-radius: 50%; position: relative; background: currentColor; }
+.dot[role=button] { cursor: help; }
+.dot[role=button]::before { content: ''; position: absolute; inset: -14px -10px -14px -14px; }
 .featured { color: var(--gold); }
 .engineering { color: var(--purple); }
 .essay { color: var(--blue); }
@@ -88,7 +87,7 @@ html:has(dialog[open]) { overflow: hidden; }
 #finder > div { padding: 17px 20px; border-bottom: 1px solid var(--edge); }
 #finder input { outline: none; }
 #finder section { padding: 8px; max-height: 60dvh; overflow-y: auto; }
-#finder a { display: block; padding: 10px 12px; font: 16px/1.6 var(--sans); }
+#finder a { display: block; overflow-wrap: anywhere; padding: 10px 12px; font: 16px/1.6 var(--sans); }
 #finder a.active { background: var(--panel); color: var(--link); }
 #finder small, #finder button { display: block; color: var(--faint); font: 12px/1.8 var(--mono); }
 body, .brand, .intro h1, .row a, #finder a { font-variant-numeric: lining-nums; }
@@ -100,16 +99,27 @@ body, .brand, .intro h1, .row a, #finder a { font-variant-numeric: lining-nums; 
   .tools { gap: 16px; }
 }
 @media (max-width: 640px) {
-  header.line { height: auto; padding: 18px 0 15px; flex-wrap: wrap; gap: 14px; }
+  header.line { height: auto; padding: 12px 0 6px; flex-wrap: wrap; gap: 2px; }
+  .tools { gap: 6px; margin-right: -10px; }
+  .tools button, .brand, .line nav a, .tabs button { min-height: 40px; min-width: 40px; }
+  .line nav a { display: grid; align-items: center; }
+  .line nav a:last-child { text-align: right; }
+  #theme svg { margin: auto; }
+  #finder { margin-top: 6dvh; }
+  #finder > div { padding: 8px 12px; }
+  #finder button, #finder input { min-width: 40px; min-height: 40px; }
   .line nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 13px; }
   .intro { padding: 31px 0 24px; }
   .intro h1, .directory { font-size: 31px; }
   .intro p { font-size: 15px; margin: 10px 0 12px; }
   .links, footer.links { font-size: 12px; row-gap: 6px; }
+  footer.links > span { width: 100%; white-space: normal; }
+  footer.links > span:first-child::after { display: none; }
+  footer.links > a { display: inline-flex; align-items: center; min-height: 36px; }
   .links > :not(:last-child)::after { margin: 0 7px; }
   .tabs { gap: clamp(12px, 4vw, 23px); }
   .tabs button { font-size: 14px; }
-  .row { gap: 11px; }
+  .row { gap: 13px; }
   .row a { font-size: 15.5px; }
   .row time { font-size: 11.5px; letter-spacing: 0; }
   .archive { height: 64px; }

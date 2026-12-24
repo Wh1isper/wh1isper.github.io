@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import { milestones } from '../lib/journal';
+import Hood from './Hood.astro';
+import '../styles/journal.css';
+const total = (await getCollection('posts')).length;
+---
+<div role="status" aria-live="polite" aria-atomic="true">
+  <div id="recall" lang="zh-CN"></div>
+  <button id="reward" hidden aria-haspopup="dialog" aria-controls="journal">
+    <Hood /><span><small></small><b></b></span><i></i>
+  </button>
+</div>
+<dialog id="journal" lang="zh-CN" aria-labelledby="journal-title">
+  <div class="journal-head">
+    <Hood />
+    <div><h2 id="journal-title">成就手札</h2><p id="rank"></p></div>
+    <strong id="points"></strong>
+    <button aria-label="关闭成就手札" autofocus>×</button>
+  </div>
+  <div class="journey">
+    <div><p>已探索 <b id="explored"></b> / {total} 篇</p><span id="regions"></span></div>
+    <progress aria-label="已探索文章" value="0" max={total}></progress>
+  </div>
+  <ul>{milestones.map(m => <li data-id={m.id}>
+    <div><b>{m.name}</b><small>{m.hint}</small></div><i>+{m.points}</i>
+  </li>)}</ul>
+  <div class="journal-end">
+    <span title="阅读记录仅保存在当前浏览器">旅店已绑定 · blog.wh1isper.top</span>
+    <button id="reset-journal">重置记录</button>
+  </div>
+</dialog>
+<script src="../scripts/journal.ts"></script>

@@ -32,6 +32,10 @@ function post(entry: CollectionEntry<'posts'>) {
   };
 }
 export type Post = ReturnType<typeof post>;
+export function readingMinutes({ body = '', data }: Post['entry']) {
+  const words = body.match(/\p{Script=Han}|[a-z0-9]+/giu)?.length ?? 0;
+  return Math.max(1, Math.ceil(words / (data.lang === 'en' ? 220 : 380)));
+}
 export async function posts() {
   return (await getCollection('posts')).map(post).sort((a, b) => b.date.getTime() - a.date.getTime() || a.id.localeCompare(b.id));
 }
