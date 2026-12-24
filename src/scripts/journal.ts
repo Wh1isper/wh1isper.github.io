@@ -165,7 +165,7 @@ if (card) {
   const { path, section, featured } = card.dataset;
   const reading = { path: path!, section: section!, featured: featured === 'true' };
   let atEnd = false;
-  let baseline = scrollY;
+  let lastY = scrollY;
   const active = () => !document.hidden && !document.querySelector('dialog[open]');
   function check() {
     clearTimeout(dwell);
@@ -177,7 +177,7 @@ if (card) {
   }
   function visibility() {
     intentUntil = 0;
-    baseline = scrollY;
+    lastY = scrollY;
     session.visible(active(), performance.now());
     check();
   }
@@ -194,19 +194,19 @@ if (card) {
   function intent(event: Event) {
     if (!event.isTrusted || !active()) return;
     if (event instanceof KeyboardEvent && ![' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(event.key)) return;
-    const now = performance.now();
-    if (now > intentUntil) baseline = scrollY;
-    intentUntil = now + 1200;
+    // A passive wheel listener may already see the new scroll position.
+    intentUntil = performance.now() + 1200;
   }
   addEventListener('wheel', intent, { passive: true });
   addEventListener('touchmove', intent, { passive: true });
   addEventListener('keydown', intent);
   addEventListener('pointerdown', event => { if (event.clientX >= document.documentElement.clientWidth) intent(event); });
   addEventListener('scroll', () => {
+    const delta = scrollY - lastY;
+    lastY = scrollY;
     const now = performance.now();
     if (now > intentUntil || !active()) return;
-    session.scroll(scrollY - baseline, now);
-    baseline = scrollY;
+    session.scroll(delta, now);
     if (atEnd) check();
   }, { passive: true });
 }
