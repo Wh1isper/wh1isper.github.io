@@ -25,6 +25,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Node.js
@@ -40,15 +41,7 @@ jobs:
         run: npm run build
 
       - name: Verify generated SEO outputs
-        run: |
-          test -f public/sitemap.xml
-          test -f public/robots.txt
-          test -f public/llms.txt
-          test -f public/_headers
-          test -f public/_redirects
-          test -f public/404.html
-          ! grep -q '/tags/' public/sitemap.xml
-          ! grep -q '/categories/' public/sitemap.xml
+        run: npm run check:seo
 
       - name: Dry-run Cloudflare Workers deploy
         run: npx --yes wrangler@4 deploy --dry-run
@@ -77,6 +70,7 @@ jobs:
       - name: Check out
         uses: actions/checkout@v6
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Node.js

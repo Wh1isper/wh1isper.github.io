@@ -19,7 +19,7 @@ category:
 
 LLM并非一台计算机，LLM目前只是一个处理器，人们通常将记忆、RAG等外置存储手段作为内存看待，但实际上，只有Context才能被看做内存，而这些外挂的存储手段，可以看作是一种“虚拟内存”，LLM通过工具调用或者工程师通过工程化的手段进行“换页”，人们将此称为Context Engineering。
 
-我之前介绍过[工程上的Context Engineering](https://blog.wh1isper.top/2025/06/16/2025-06-17-context-engineering/)策略，而LLM进行工具调用的方式，目前看分为两种模式：
+我之前介绍过[工程上的Context Engineering](/2025/06/17/context-engineering/)策略，而LLM进行工具调用的方式，目前看分为两种模式：
 
 1. 检索模式：通过向量检索、搜索引擎等方式进行搜索，理解返回结果
 2. 阅读模式：通过直接阅读文档进行理解

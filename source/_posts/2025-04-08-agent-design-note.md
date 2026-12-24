@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Agent Design Note
+title: Coding Agent 设计手记：Tool 上下文工程、Thinking Tool 与简化原则
 subtitle: Agent Design Note
-description: 分享构建Coding Agent的实践经验，包括Tool设计、上下文保护、Thinking Tool应用以及Meta Agent研究方向。
+description: 基于复现 Claude Code 的工程实践，总结 Coding Agent 开发中的核心经验：从 Agent 视角编写 Tool 与 Prompt、保护上下文避免膨胀、Thinking Tool 用法及 Meta Agent 方向。
 date: 2025-04-08
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg

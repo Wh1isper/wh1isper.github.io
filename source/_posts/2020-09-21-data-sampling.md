@@ -24,7 +24,7 @@ category:
 
 ![数据抽样方法分类概览](../img/2020-09-21-data-sampling/datasampling.png)
 
-## [抽样]([https://zh.wikipedia.org/wiki/%E6%8A%BD%E6%A8%A3](https://zh.wikipedia.org/wiki/抽樣))
+## [抽样](https://zh.wikipedia.org/wiki/%E6%8A%BD%E6%A8%A3)
 
 ### 定义
 

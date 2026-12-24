@@ -2,7 +2,7 @@
 layout: post
 title: Agent 产品的软件腐化:一种新型技术债
 subtitle: 当规则堆积成为智能的坟墓
-description: 探讨 AI Agent 产品中特有的"软件腐化"现象——智能层面的劣化,以及如何通过组织设计和流程机制来对抗它。
+description: 剖析 AI Agent 产品特有的软件腐化技术债：规则堆积、上下文膨胀（Context Bloat）与工具蔓延（Tool Sprawl）如何导致智能劣化，以及对应的工程治理机制。
 date: 2026-02-01 22:22
 author: Wh1isper
 banner_img: /img/post-bg-coffee.jpeg

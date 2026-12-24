@@ -1,8 +1,9 @@
 ---
 layout: post
-title: Design prompt management CMS
+title: "Prompt Management CMS Architecture: Versioning, Delivery, and A/B Testing"
+lang: en
 subtitle: Design prompt management CMS
-description: 详细设计Prompt管理CMS的架构，包含动态分发、版本控制、A/B测试等核心功能。
+description: Architectural design for an LLM prompt management CMS covering dynamic prompt delivery, version control, evaluation feedback loops, and A/B testing.
 date: 2024-12-16
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg
@@ -21,7 +22,7 @@ category:
   - 技术分享
 ---
 
-In the [previous article](https://blog.wh1isper.top/2024/12/14/2024-12-15-human-in-loop/), I discussed what and why we need prompt management CMS. In this blog, I want to dive deeper into the role of Prompt CMS in LLM-driven products and explore some design principles and real-world architectures.
+In the [previous article](/2024/12/15/human-in-loop/), I discussed what and why we need prompt management CMS. In this blog, I want to dive deeper into the role of Prompt CMS in LLM-driven products and explore some design principles and real-world architectures.
 
 ## Design principles
 

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
+    "check:seo": "node tools/check-seo.mjs",
     "clean": "hexo clean",
     "deploy": "wrangler deploy",
     "server": "hexo server"

@@ -1,8 +1,8 @@
 ---
 layout: post
-title: 构建 Effective Cloud Agent
+title: 云上 Agent 实现：从 SSE 到沙箱隔离与故障恢复
 subtitle: 从最小 SSE Chatbot 到执行环境架构选型
-description: 这篇先从最小 SSE Chatbot 开始，明确显示层与业务层的基本实现，再逐步过渡到文件系统与沙箱架构。
+description: 从最小 SSE Chatbot 出发，拆解 Cloud Agent 落地中的文件系统扩展、Agent in VM 与 Stateless Agent + Sandbox 架构选型，以及 Durable Execution 与语义恢复。
 date: 2026-02-18 10:00
 author: Wh1isper
 banner_img: /img/post-bg-unix-linux.jpg

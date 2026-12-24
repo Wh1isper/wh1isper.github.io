@@ -1,8 +1,9 @@
 ---
 layout: post
-title: Improve GitHub Issue's Search-the LLM way
+title: Semantic GitHub Issue Search with LLMs and RAG
+lang: en
 subtitle: Improve GitHub Issue's Search-The LLM way
-description: 介绍基于RAG的GitHub Issue搜索助手设计，通过自然语言描述问题查找相关Issue和解决方案。
+description: Designing a RAG-based GitHub Issue search assistant so developers can describe error symptoms in natural language and retrieve matching issues and resolutions.
 date: 2024-12-17
 author: Wh1isper # 作者
 banner_img: /img/post-bg-unix-linux.jpg

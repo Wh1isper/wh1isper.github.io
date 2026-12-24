@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Architecture of Agent System
+title: AI Agent 系统架构拆解：长期记忆、Browser-use 与代码执行沙箱
 subtitle: Architecture of Agent System
-description: 记录Agent系统架构调研，包括Long-term Memory系统设计、Browser-use工具设计和代码执行沙箱架构
+description: 梳理生产级 AI Agent 架构三大核心组件：Long-term Memory 长期记忆系统、Browser-use 浏览器工具链与安全隔离的 Code Execution Sandbox 代码执行沙箱设计。
 date: 2025-07-20
 author: Wh1isper
 banner_img: /img/post-bg-coffee.jpeg
