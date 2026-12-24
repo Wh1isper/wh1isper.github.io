@@ -2,10 +2,18 @@ const root = document.documentElement;
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const key = 'wh1isper-theme';
 
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  // An explicit choice overrides both OS color schemes, including on the 404 page.
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.content = theme === 'dark' ? '#12151c' : '#f6f3eb';
+  }
+}
+
 // Apply the saved choice before the stylesheet loads. Otherwise follow the OS.
 try {
   const saved = localStorage.getItem(key);
-  if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  if (saved === 'dark' || saved === 'light') applyTheme(saved);
 } catch {
   // Storage can be disabled by the browser.
 }
@@ -23,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   toggle.hidden = false;
   systemDark.addEventListener('change', syncTheme);
   toggle.addEventListener('click', () => {
-    root.dataset.theme = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    applyTheme(toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark');
     syncTheme();
     try {
       localStorage.setItem(key, root.dataset.theme);

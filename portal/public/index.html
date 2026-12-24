@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3eb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12151c">
   <title>Wh1isper · 写作、公开学习与开源项目</title>
   <meta name="description" content="Wh1isper 的个人主页。AI Engineer @Converge.AI，关注 Agent 基础设施与开源。阅读博客与公开学习笔记，探索 A13N、OwlSpace、FogApps 和 mcp-email-server。">
   <link rel="canonical" href="https://wh1isper.top/">
@@ -20,26 +22,52 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "url": "https://wh1isper.top/",
-      "inLanguage": "zh-CN",
-      "mainEntity": {
-        "@type": "Person",
-        "@id": "https://blog.wh1isper.top/about/#person",
-        "name": "Wh1isper",
-        "url": "https://wh1isper.top/",
-        "jobTitle": "AI Engineer",
-        "worksFor": { "@type": "Organization", "name": "Converge.AI" },
-        "sameAs": [
-          "https://blog.wh1isper.top/",
-          "https://learn.wh1isper.top/",
-          "https://github.com/Wh1isper",
-          "https://x.com/wh1isper_",
-          "https://a13n.dev/",
-          "https://owlspace.app/",
-          "https://fogapps.com/"
-        ]
-      }
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "url": "https://wh1isper.top/",
+          "inLanguage": "zh-CN",
+          "mainEntity": { "@id": "https://blog.wh1isper.top/about/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://blog.wh1isper.top/about/#person",
+          "name": "Wh1isper",
+          "url": "https://wh1isper.top/",
+          "jobTitle": "AI Engineer",
+          "worksFor": { "@type": "Organization", "name": "Converge.AI" },
+          "sameAs": [
+            "https://blog.wh1isper.top/",
+            "https://learn.wh1isper.top/",
+            "https://github.com/Wh1isper",
+            "https://x.com/wh1isper_"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "A13N",
+          "url": "https://a13n.dev/",
+          "creator": { "@id": "https://blog.wh1isper.top/about/#person" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "OwlSpace",
+          "url": "https://owlspace.app/",
+          "creator": { "@id": "https://blog.wh1isper.top/about/#person" }
+        },
+        {
+          "@type": "WebSite",
+          "name": "FogApps",
+          "url": "https://fogapps.com/",
+          "creator": { "@id": "https://blog.wh1isper.top/about/#person" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "mcp-email-server",
+          "url": "https://mcp-email-server.wh1isper.top/",
+          "creator": { "@id": "https://blog.wh1isper.top/about/#person" }
+        }
+      ]
     }
   </script>
   <script src="/portal.js"></script>
