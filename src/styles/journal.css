@@ -8,7 +8,7 @@
 #journal-title { font: 600 21px/1.4 var(--serif); }
 #rank, #points { color: var(--link); }
 #rank { font-size: 13px; }
-#points { margin-left: auto; font: 600 16px var(--mono); }
+#points { margin-left: auto; font: 600 16px var(--mono); white-space: nowrap; }
 #journal button { min-height: 42px; min-width: 42px; color: var(--faint); }
 #journal button:hover { color: var(--link); }
 .journal-head button { margin-right: -10px; font: 22px var(--sans); }
@@ -19,7 +19,7 @@
 .journey progress::-webkit-progress-value { background: var(--accent); }
 .journey progress::-moz-progress-bar { background: var(--accent); }
 #journal ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-#journal li { padding: 12px 14px; border: 1px solid var(--edge); border-radius: 5px; color: var(--faint); }
+#journal li { gap: 10px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 5px; color: var(--faint); }
 #journal li b { font-weight: 500; }
 #journal li small { display: block; margin-top: 2px; }
 #journal li i { font: 13px var(--mono); }
@@ -71,6 +71,11 @@
   .journal-head { gap: 10px; padding: 12px 0; }
   .journal-head .sig { width: 28px; height: 28px; }
   #journal-title { font-size: 18px; }
+  #journal:lang(en) .journal-head { gap: 6px; }
+  #journal:lang(en) #rank { font-size: 12px; }
+  #journal:lang(en) #points { font-size: 14px; }
+  #journal:lang(en) .journey span { flex-basis: 100%; }
+  #journal:lang(en) li { padding-block: 4px; }
   .journey { margin: 14px 0 16px; }
   .journey > div { flex-wrap: wrap; gap: 5px; font-size: 13px; }
   .journey span { margin-left: auto; }

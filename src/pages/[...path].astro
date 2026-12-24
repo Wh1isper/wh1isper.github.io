@@ -49,6 +49,11 @@ const minutes = readingMinutes(post.entry);
       data-path={post.path} data-section={post.section} data-featured={post.featured ? 'true' : 'false'}>
       <Hood /><span>{en ? 'Reading' : '阅读进度'}</span><b>{en ? 'Finish this article' : '读完本篇'}</b><i>+{readPoints}</i>
     </button>
+    <noscript>
+      <div class="achievement flex items-center">
+        <Hood /><span>{en ? 'Achievement' : '成就'}</span><b>{en ? 'Article complete' : '读完本篇'}</b>
+      </div>
+    </noscript>
     {previous && <div class="more"><span>{en ? 'Previous' : '上一篇'}</span><a href={previous.url}>{previous.title}</a></div>}
     {next && <div class="more"><span>{en ? 'Next' : '下一篇'}</span><a href={next.url}>{next.title}</a></div>}
     <div class="terms flex flex-wrap">{post.tags.map(tag => <a href={`/tags/${taxonomySlug(tag)}/`}>#{tag}</a>)}</div>

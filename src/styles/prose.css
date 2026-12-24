@@ -72,9 +72,9 @@
 @keyframes appear { from { opacity: .3; transform: scale(.98); } }
 .finish { margin: 50px 0 28px; }
 /* Leave the footer links reachable behind the completion banner. */
-.reading:has(.achievement:not([hidden])) footer.links { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+.reading:has(button.achievement:not([hidden])) footer.links { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
 .achievement { width: 100%; border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent); padding: 15px 20px; gap: 13px; color: var(--link); font: 15px/1.6 var(--sans); margin-bottom: 18px; opacity: .6; transition: background .5s, opacity .5s; }
-.achievement.earned { opacity: 1; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+noscript .achievement, .achievement.earned { opacity: 1; background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .earned .sig { animation: glow .8s ease-in-out; }
 .achievement b { color: var(--ink); font-weight: 400; }
 .achievement i { font: 14px var(--mono); margin-left: auto; }
