@@ -18,6 +18,7 @@ Before drafting or rewriting a title, decide:
 | --- | --- | --- | --- |
 | **Engineering & Architecture** | `AI Engineering`, `Agent`, or `技术分享` | Google Search + AI Citations (GEO) + GitHub/X | Put concrete technical entities and real search terms directly in `title`. Keep narrative or hook phrasing in `subtitle`. |
 | **Essays & Reflections** | `随笔` | X / WeChat / Atom Feed / Direct Shares | Natural human title; still write a clear `description` and clean ASCII English slug. |
+| **Pulse** | `Pulse` or `热点` | Short commentary | Use a specific headline and a clear description of the event and judgment. |
 | **AI Weekly** | `AI Weekly` (`archive: true`) | Atom Feed + Category Column | Keep `AI 行业周报 · YYYY 年 M 月第 N 周（MM/DD - MM/DD）` and summarize the week's engineering themes in `description`. |
 
 ## 2. Reference Keyword Taxonomy (Baseline: 2026-12-24)
@@ -41,7 +42,7 @@ title: "Concrete Technical Entity + Core Architectural Topic"
 subtitle: "Optional concise framing or takeaway"
 description: "80-150 chars summarizing the problem, architecture, and engineering takeaway in the same language as the body."
 date: 2026-12-24 12:00:00
-# Only set `updated:` when making substantive content revisions (config uses updated_option: date).
+# Only set `updated:` when making substantive content revisions (the default is the publication date).
 categories:
   - AI Engineering
 tags:
@@ -64,7 +65,7 @@ Hard rules (enforced by `npm run check:seo`):
 ## 4. Writing for GEO & Anti-SEO-Slop Guardrails
 
 - **Lead with a direct, quotable engineering thesis** (problem -> system boundary -> trade-off).
-- **Use `##` as the top body heading** (`scripts/seo-enhancements.js` renders the canonical post `title` as the single visible SSR `<h1>` in the hero banner).
+- **Use `##` as the top body heading** (`src/pages/[...path].astro` renders the canonical post `title` as the single visible SSR `<h1>`).
 - **Include verifiable engineering evidence**: concrete versions, schemas, request/state flows, cache hit/miss or failure cases, and text conclusions next to diagrams. Never present estimates as measurements.
 - **Cross-link 1–3 related pillar posts** with descriptive anchor text pointing to the exact sub-problem each post owns.
 - **Preserve the author's crisp voice**: Do NOT stuff keywords, auto-append mechanical FAQ sections, inflate WIP notes into "complete tutorials", claim unsubstantiated superlatives ("Best"), or fabricate benchmarks.

@@ -1,0 +1,33 @@
+---
+import Layout from '../components/Layout.astro';
+import List from '../components/List.astro';
+import { posts, projects, sections } from '../lib/blog';
+const all = await posts();
+---
+<Layout title="Wh1isper's Blog">
+  <section class="intro">
+    <h1>Wh1isper</h1>
+    <p>AI Engineer @Converge.AI，偶尔写作。</p>
+    <div class="links flex flex-wrap items-center">
+      {Object.entries(projects).map(([name, href]) => <a href={href}>{name}{!['GitHub', 'X'].includes(name) && ' ↗'}</a>)}
+    </div>
+  </section>
+  <div class="tabs flex" role="group" aria-label="文章分区">
+    {Object.entries({ all: '全部', ...sections }).map(([section, label]) => <button data-filter={section} aria-pressed={section === 'all' ? 'true' : 'false'}>{label}</button>)}
+  </div>
+  <List items={all} filter />
+  <a class="archive flex items-center justify-center" href="/archives/">查看全部 {all.length} 篇归档 →</a>
+</Layout>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const rows = document.querySelectorAll<HTMLElement>('.row');
+  function filter() {
+    const selected = [...tabs].find(tab => tab.dataset.filter === location.hash.slice(1))?.dataset.filter || 'all';
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === selected)));
+    rows.forEach(row => row.hidden = selected === 'all' ? !row.hasAttribute('data-recent') : row.dataset.section !== selected);
+    document.getElementById('empty')!.hidden = !!document.querySelector('.row:not([hidden])');
+  }
+  tabs.forEach(tab => tab.onclick = () => { location.hash = tab.dataset.filter!; });
+  addEventListener('hashchange', filter);
+  filter();
+</script>

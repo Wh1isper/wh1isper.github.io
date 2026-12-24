@@ -1,0 +1,64 @@
+<dialog id="finder" lang="zh-CN" aria-label="搜索文章">
+  <div class="flex items-center gap-4">
+    <input class="min-w-0 flex-1" type="search" placeholder="搜索文章、标签或分区…" aria-label="搜索文章、标签或分区" autofocus />
+    <button aria-label="关闭搜索">Esc</button>
+  </div>
+  <section aria-label="搜索结果"></section>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#finder')!;
+  const input = dialog.querySelector('input')!;
+  const list = dialog.querySelector('section')!;
+  type Result = { title: string; text: string; tags: string[]; label: string; section: string; description: string; url: string; day: string };
+  let index: Result[];
+  let current = 0;
+  function filter() {
+    const query = input.value.trim().toLowerCase();
+    const matches = (text: string) => text.toLowerCase().includes(query);
+    const primary = index.filter(p => matches([p.label, p.section, ...p.tags, p.title, p.description].join(' ')));
+    const results = primary.concat(index.filter(p => !primary.includes(p) && matches(p.text)));
+    list.replaceChildren();
+    for (const p of results) {
+      const a = document.createElement('a');
+      a.href = p.url;
+      const meta = document.createElement('small');
+      meta.textContent = `${p.day} · ${p.label}`;
+      a.append(p.title, meta);
+      list.append(a);
+    }
+    if (!results.length) list.textContent = '没有匹配的文章';
+    current = 0;
+    list.firstElementChild?.classList.add('active');
+    list.scrollTop = 0;
+  }
+  async function open() {
+    dialog.showModal();
+    input.select();
+    list.textContent = '正在加载…';
+    try {
+      index ??= await fetch('/search-index.json').then(res => res.json());
+      filter();
+    } catch { list.textContent = '未能加载索引，请稍后再试。'; }
+  }
+  document.querySelector('#search')!.addEventListener('click', open);
+  dialog.querySelector('button')!.onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  input.oninput = () => { if (index) filter(); };
+  input.onkeydown = e => {
+    const items = list.querySelectorAll('a');
+    if (!items.length) return;
+    if (e.key === 'Enter') { e.preventDefault(); items[current].click(); }
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    items[current].classList.remove('active');
+    current = (current + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items[current].classList.add('active');
+    items[current].scrollIntoView({ block: 'nearest' });
+  };
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]') || (e.target as Element).closest('input,textarea,[contenteditable]')) return;
+    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault(); open();
+    }
+  });
+</script>

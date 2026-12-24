@@ -19,6 +19,8 @@ updated: 2026-12-24 12:00:00
 - AI Engineer @Converge.AI
 - **Agent Foundation（A13N）**：[a13n.dev](https://a13n.dev) / [GitHub](https://github.com/converge-ai-labs/agent-foundation) — 参与构建面向自有基础设施的开源全栈 Agent 运行底座与托管服务。
 - **OwlSpace**：[owlspace.app](https://owlspace.app) / [GitHub](https://github.com/owlfoundry/owlspace) — 发起并维护开源的跨机器 Agent 协作空间与 Remote MCP 看板。
+- **FogApps**：[fogapps.com](https://fogapps.com/)
+- **公开学习（Learn in Public）**：[learn.wh1isper.top](https://learn.wh1isper.top/)
 - **mcp-email-server**：[mcp-email-server.wh1isper.top](https://mcp-email-server.wh1isper.top/) / [GitHub](https://github.com/Wh1isper/mcp-email-server) — 发起并维护本地多账号 IMAP/SMTP MCP Server。
 
 ## 核心工程文章阅读路径

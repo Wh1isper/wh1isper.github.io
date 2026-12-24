@@ -1,9 +1,8 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 node_modules/
 public/
 .wrangler/
-.deploy*/
-_multiconfig.yml
+.astro/
+.qa/
