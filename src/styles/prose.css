@@ -71,8 +71,10 @@
 .canvas.large svg { width: max(115vw, calc(var(--native-width) * 1.4)); }
 @keyframes appear { from { opacity: .3; transform: scale(.98); } }
 .finish { margin: 50px 0 28px; }
-.achievement { border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent); padding: 15px 20px; gap: 13px; color: var(--link); font: 15px/1.6 var(--sans); margin-bottom: 18px; opacity: .6; transition: background .5s, opacity .5s; }
-.achievement.earned { opacity: 1; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+/* Leave the footer links reachable behind the completion banner. */
+.reading:has(button.achievement:not([hidden])) footer.links { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+.achievement { width: 100%; border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent); padding: 15px 20px; gap: 13px; color: var(--link); font: 15px/1.6 var(--sans); margin-bottom: 18px; opacity: .6; transition: background .5s, opacity .5s; }
+noscript .achievement, .achievement.earned { opacity: 1; background: color-mix(in srgb, var(--accent) 5%, transparent); }
 .earned .sig { animation: glow .8s ease-in-out; }
 .achievement b { color: var(--ink); font-weight: 400; }
 .achievement i { font: 14px var(--mono); margin-left: auto; }
@@ -88,12 +90,19 @@
   .heading { padding: 34px 0 20px; margin-bottom: 23px; }
   .heading h1 { font-size: clamp(23px, 6.2vw, 30px); }
   .meta { margin-top: 16px; gap: 9px; font-size: 11px; }
-  .meta summary { font-size: 12px; }
+  .meta summary { font-size: 12px; padding-block: 10px; }
+  .meta details { position: static; }
+  .meta { position: relative; }
+  .outline { top: 100%; width: 100%; }
+  .outline a { min-height: 40px; padding-block: 8px; overflow-wrap: anywhere; }
+  .viewer-tools button, .codebar button, .diagram .expand, .diagram summary { min-width: 40px; min-height: 40px; }
+  .diagram summary { line-height: 40px; }
   .prose { font-size: 15.5px; line-height: 1.82; }
   .prose pre { padding: 14px 12px; }
   .prose figcaption { font-size: 13px; text-align: left; margin-inline: 0; }
-  .codebar { padding: 7px 12px; }
-  .achievement { gap: 7px; padding: 14px 12px; font-size: 14px; }
+  .codebar { padding: 0 12px; }
+  .achievement { gap: 7px; padding: 14px 12px; font-size: 13px; }
+  .achievement i { font-size: 12px; white-space: nowrap; }
   .more { gap: 12px; font-size: 12px; }
   .more a { font-size: 15px; }
   .finish { margin: 35px 0 23px; }

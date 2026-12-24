@@ -1,7 +1,6 @@
 const en = document.documentElement.lang === 'en';
 const theme = () => document.documentElement.dataset.theme!;
 const body = document.querySelector<HTMLElement>('.prose')!;
-const badge = document.querySelector<HTMLElement>('.achievement')!;
 const progress = document.querySelector<HTMLElement>('.progress')!;
 function updateProgress() {
   const end = body.getBoundingClientRect().bottom + scrollY - innerHeight;
@@ -10,12 +9,6 @@ function updateProgress() {
 addEventListener('scroll', updateProgress, { passive: true });
 addEventListener('resize', updateProgress);
 new ResizeObserver(updateProgress).observe(body);
-new IntersectionObserver(([entry], observer) => {
-  if (entry.isIntersecting) {
-    badge.classList.add('earned');
-    observer.disconnect();
-  }
-}).observe(badge);
 const toc = document.querySelector('details');
 if (toc) document.addEventListener('click', e => {
   if (!(e.target as Element).closest('summary')) toc.open = false;

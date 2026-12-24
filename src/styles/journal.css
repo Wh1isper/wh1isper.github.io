@@ -1,0 +1,86 @@
+/* Reading journal */
+#open-journal { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; margin-inline: 3px; min-height: 40px; min-width: 40px; justify-content: center; padding-inline: 2px; color: var(--link); font: 13px var(--mono); }
+#open-journal:hover { color: var(--ink); }
+#journal { width: min(calc(100vw - 24px), 560px); max-width: none; max-height: 86dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px; border: 1px solid color-mix(in srgb, var(--accent) 54%, var(--edge)); box-shadow: 0 18px 60px #0b0e1638; font-size: 14px; }
+.journal-head, .journal-end, #journal li, .journey > div { display: flex; align-items: center; justify-content: space-between; }
+.journal-head { position: sticky; top: 0; z-index: 1; background: var(--card); padding: 20px 0 17px; gap: 14px; border-bottom: 1px solid var(--edge); }
+.journal-head .sig { width: 36px; height: 36px; }
+#journal-title { font: 600 21px/1.4 var(--serif); }
+#rank, #points { color: var(--link); }
+#rank { font-size: 13px; }
+#points { margin-left: auto; font: 600 16px var(--mono); white-space: nowrap; }
+#journal button { min-height: 42px; min-width: 42px; color: var(--faint); }
+#journal button:hover { color: var(--link); }
+.journal-head button { margin-right: -10px; font: 22px var(--sans); }
+.journey { margin: 18px 0 22px; }
+.journey span, #journal li small, .journal-end { color: var(--faint); font-size: 12px; }
+.journey progress { display: block; appearance: none; width: 100%; height: 4px; margin-top: 10px; overflow: hidden; border-radius: 2px; background: var(--edge); accent-color: var(--accent); }
+.journey progress::-webkit-progress-bar { background: var(--edge); }
+.journey progress::-webkit-progress-value { background: var(--accent); }
+.journey progress::-moz-progress-bar { background: var(--accent); }
+#journal ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+#journal li { gap: 10px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 5px; color: var(--faint); }
+#journal li b { font-weight: 500; }
+#journal li small { display: block; margin-top: 2px; }
+#journal li i { font: 13px var(--mono); }
+#journal li.unlocked { color: var(--link); background: color-mix(in srgb, var(--accent) 7%, transparent); border-color: color-mix(in srgb, var(--accent) 62%, transparent); }
+.unlocked b::before, #quality small::before, .row[data-read] time i { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 1px; transform: rotate(45deg); background: currentColor; }
+.journal-end { margin-top: 20px; padding: 6px 0; border-top: 1px solid var(--edge); }
+#open-journal, #points, .journey, #journal li i { font-variant-numeric: tabular-nums; }
+
+/* A quiet HUD appears only on interaction. */
+#recall:not(:empty), #reward, #quality { position: fixed; z-index: 5; background: #171b23; color: #f6efdb; border: 1px solid #a88546; border-radius: 6px; box-shadow: 0 6px 22px #090e1833; }
+#recall:not(:empty), #reward { left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; white-space: nowrap; }
+#recall:not(:empty) { padding: 7px 15px; font-size: 13px; pointer-events: none; }
+#reward { display: flex; align-items: center; width: min(320px, 100vw - 32px); padding: 10px 20px; gap: 14px; text-align: left; animation: unlock 3.5s ease both; }
+#reward .sig { width: 31px; height: 31px; color: #dbb76d; }
+#reward small { display: block; font-size: 12px; color: #dbb76d; }
+#reward b { font-size: 16px; font-weight: 500; }
+#reward i { display: grid; place-items: center; width: 40px; height: 40px; position: relative; margin-left: auto; color: #ebca88; font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+#reward i::before { content: ''; position: absolute; inset: 3px; transform: rotate(45deg); border: 1px solid #967640; border-radius: 4px; }
+@keyframes unlock {
+  0%, 100% { opacity: 0; transform: translateY(9px); }
+  8%, 90% { opacity: 1; transform: translateY(0); }
+}
+.casting::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); transform-origin: left; animation: cast .6s linear; }
+@keyframes cast { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Keep the marker out of the title's wrapping width. */
+.row time i { display: none; }
+.row[data-read] time i { position: absolute; right: 100%; top: 50%; width: 5px; height: 5px; margin: -2.5px 5px 0 0; color: var(--accent); opacity: .8; }
+#quality { pointer-events: none; max-width: calc(100vw - 32px); padding: 10px 15px; font-size: 14px; }
+#quality b { display: block; font-weight: 600; }
+#quality .featured { color: #ffb050; }
+#quality .engineering { color: #ce9bff; }
+#quality .essay { color: #79b5ff; }
+#quality .pulse { color: #ff8689; }
+#quality .weekly, #quality small { color: #80d69c; }
+#quality span, #quality small { display: block; margin-top: 2px; font-size: 12px; }
+#quality span { color: #c3c7ce; }
+#quality small::before { width: 5px; height: 5px; }
+
+.unmapped { padding: clamp(56px, 14vh, 160px) 0; }
+.unmapped small { color: var(--link); }
+.unmapped .directory { margin: 12px 0 18px; text-wrap: balance; }
+.unmapped p { text-wrap: balance; color: var(--faint); line-height: 1.8; margin-bottom: 26px; }
+.unmapped a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; color: var(--link); }
+.unmapped [data-hearth] { border: 1px solid var(--accent); border-radius: 5px; padding: 0 10px 0 16px; margin-right: 16px; }
+.unmapped [data-hearth]:hover { background: var(--panel); }
+@media (max-width: 540px) {
+  #journal { padding: 0 15px; }
+  .journal-head { gap: 10px; padding: 12px 0; }
+  .journal-head .sig { width: 28px; height: 28px; }
+  #journal-title { font-size: 18px; }
+  #journal:lang(en) .journal-head { gap: 6px; }
+  #journal:lang(en) #rank { font-size: 12px; }
+  #journal:lang(en) #points { font-size: 14px; }
+  #journal:lang(en) .journey span { flex-basis: 100%; }
+  #journal:lang(en) li { padding-block: 4px; }
+  .journey { margin: 14px 0 16px; }
+  .journey > div { flex-wrap: wrap; gap: 5px; font-size: 13px; }
+  .journey span { margin-left: auto; }
+  #journal ul { grid-template-columns: 1fr; gap: 6px; }
+  #journal li { padding: 6px 12px; }
+  .journal-end { margin-top: 12px; }
+  .unmapped .directory { font-size: clamp(23px, 6.2vw, 30px); }
+}

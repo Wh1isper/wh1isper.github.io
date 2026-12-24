@@ -1,5 +1,5 @@
 ---
-import type { Post } from '../lib/blog';
+import { readingMinutes, type Post } from '../lib/blog';
 interface Props { items: Post[]; filter?: boolean }
 const { items, filter } = Astro.props;
 const labels = { featured: '传说 · 代表作', engineering: '史诗 · 工程', essay: '精良 · 随笔', pulse: '热点', weekly: '优秀 · 周报' };
@@ -9,11 +9,12 @@ let count = 0;
   {items.map(p => {
     const badge = p.featured ? 'featured' : p.section;
     const recent = p.section !== 'weekly' && count++ < 25;
-    return <div class="row flex" data-section={p.section} data-recent={recent ? '' : undefined} hidden={filter && !recent}>
+    return <div class="row flex" data-path={p.path} data-minutes={readingMinutes(p.entry)} data-section={p.section} data-recent={recent ? '' : undefined} hidden={filter && !recent}>
       <span class:list={['dot', badge]} role="img" aria-label={labels[badge]}></span>
       <a lang={p.entry.data.lang} href={p.url}>{p.title}</a>
-      <time datetime={p.day} title={p.day}>{filter && p.day.startsWith(items[0].day.slice(0, 4)) ? p.day.slice(5).replace('-', '.') : p.day.replaceAll('-', '.')}</time>
+      <time datetime={p.day} title={p.day}><i title="已探索" role="img" aria-label="已探索"></i>{filter && p.day.startsWith(items[0].day.slice(0, 4)) ? p.day.slice(5).replace('-', '.') : p.day.replaceAll('-', '.')}</time>
     </div>;
   })}
+  <div id="quality" role="tooltip" hidden><b></b><span></span><small hidden>已探索</small></div>
   {filter && <p id="empty" hidden>暂时还没有热点短评。</p>}
 </div>

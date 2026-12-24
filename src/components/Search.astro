@@ -33,6 +33,7 @@
   }
   async function open() {
     dialog.showModal();
+    dialog.dispatchEvent(new Event('searchopen'));
     input.select();
     list.textContent = '正在加载…';
     try {

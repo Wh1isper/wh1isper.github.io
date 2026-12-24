@@ -1,7 +1,13 @@
 ---
 import Layout from '../components/Layout.astro';
+import Hood from '../components/Hood.astro';
 ---
-<Layout title="找不到页面" noindex>
-  <h1 class="directory">404 · 找不到页面</h1>
-  <div class="links flex"><a href="/">回到首页</a><a href="/archives/">查看归档 →</a></div>
+<Layout title="404 · 超出已探索的地图边界" noindex>
+  <section class="unmapped">
+    <small>区域未知 · 扭曲虚空</small>
+    <h1 class="directory">404 · 超出已探索的地图边界</h1>
+    <p>这片区域还笼罩在迷雾里，或者旧坐标已经迁移。</p>
+    <a href="/" data-hearth><Hood />使用炉石返回旅店（首页）</a>
+    <a href="/archives/">查看归档 →</a>
+  </section>
 </Layout>

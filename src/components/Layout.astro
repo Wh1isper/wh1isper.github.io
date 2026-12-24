@@ -2,6 +2,7 @@
 import { profiles, projects, type Post } from '../lib/blog';
 import Hood from './Hood.astro';
 import Search from './Search.astro';
+import Journal from './Journal.astro';
 import '../styles/site.css';
 
 interface Props { title: string; description?: string; post?: Post; noindex?: boolean; }
@@ -48,7 +49,7 @@ const pageTitle = home ? title : `${title} · Wh1isper`;
       }
       followSystem();
       preference.addEventListener('change', followSystem);
-      addEventListener('storage', followSystem);
+      addEventListener('storage', event => { if (!event.key || event.key === key) followSystem(); });
       document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('#theme').onclick = () => {
           const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -74,7 +75,7 @@ const pageTitle = home ? title : `${title} · Wh1isper`;
   </head>
   <body class:list={['flex min-h-screen flex-col', { reading: post || about }]}>
     <header class="shell line flex items-center justify-between" lang="zh-CN">
-      <a class="brand flex items-center" href="/" aria-label="Wh1isper 首页"><Hood />Wh1isper</a>
+      <a class="brand flex items-center" href="/" data-hearth aria-label="Wh1isper 首页"><Hood />Wh1isper</a>
       <nav class="flex items-center" aria-label="主导航">
         <a href="/">文章</a>
         <a href="/archives/" data-feed="pulse">热点</a>
@@ -103,33 +104,14 @@ const pageTitle = home ? title : `${title} · Wh1isper`;
     </script>
     <main class="shell flex-1"><slot /></main>
     <footer class="shell links flex flex-wrap items-center" lang="zh-CN">
-      <span><b>LFM</b> · WeChat: Wh1isper（备注 blog/github）</span>
+      <span><b>LFM</b><button id="open-journal" hidden aria-haspopup="dialog" aria-controls="journal" lang={lang} title={lang === 'en' ? 'Reading Journal' : '成就手札'}>
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M7 1 13 3v5q0 4-6 7-6-3-6-7V3Z"/><path d="m7 5 2 3-2 3-2-3Z" fill="currentColor"/>
+        </svg><span>0</span>
+      </button> · WeChat: Wh1isper（备注 blog/github）</span>
       <a href={projects['learn.wh1isper.top']}>learn.wh1isper.top ↗</a><a href="/atom.xml">RSS</a><a href="/llms.txt">llms.txt</a>
     </footer>
     <Search />
-    <div id="recall" role="status"></div>
-    <script>
-      const brand = document.querySelector<HTMLAnchorElement>('.brand')!;
-      const toast = document.querySelector('#recall')!;
-      function glow(text: string) {
-        toast.textContent = text;
-        brand.classList.add('recalling');
-        setTimeout(() => { brand.classList.remove('recalling'); toast.textContent = ''; }, 1250);
-      }
-      brand.onclick = event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-        if (location.pathname !== '/') {
-          try { sessionStorage.setItem('recall', 'home'); } catch {}
-          return;
-        }
-        event.preventDefault();
-        if (location.hash) location.hash = '';
-        scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-        glow('已回到页首');
-      };
-      try {
-        if (sessionStorage.getItem('recall')) { sessionStorage.removeItem('recall'); glow('已回到首页'); }
-      } catch {}
-    </script>
+    <Journal en={lang === 'en'} />
   </body>
 </html>
