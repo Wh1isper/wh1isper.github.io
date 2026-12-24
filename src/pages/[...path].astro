@@ -9,10 +9,12 @@ import '../styles/prose.css';
 
 export async function getStaticPaths() {
   const all = await posts();
-  return all.map((post, i) => ({
+  const articles = all.filter(post => post.section !== 'weekly');
+  const weekly = all.filter(post => post.section === 'weekly');
+  return [articles, weekly].flatMap(series => series.map((post, i) => ({
     params: { path: post.path.slice(1, -1) },
-    props: { post, previous: all[i + 1], next: all[i - 1] },
-  }));
+    props: { post, previous: series[i + 1], next: series[i - 1] },
+  })));
 }
 const { post, previous, next } = Astro.props;
 const { data, body = '' } = post.entry;

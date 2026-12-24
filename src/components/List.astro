@@ -9,7 +9,7 @@ let count = 0;
   {items.map(p => {
     const badge = p.featured ? 'featured' : p.section;
     const recent = p.section !== 'weekly' && count++ < 25;
-    return <div class="row flex items-center" data-section={p.section} data-recent={recent ? '' : undefined} hidden={filter && !recent}>
+    return <div class="row flex" data-section={p.section} data-recent={recent ? '' : undefined} hidden={filter && !recent}>
       <span class:list={['dot', badge]} role="img" aria-label={labels[badge]}></span>
       <a lang={p.entry.data.lang} href={p.url}>{p.title}</a>
       <time datetime={p.day} title={p.day}>{filter && p.day.startsWith(items[0].day.slice(0, 4)) ? p.day.slice(5).replace('-', '.') : p.day.replaceAll('-', '.')}</time>

@@ -16,6 +16,13 @@ for (const [file, url] of Object.entries(baseline)) {
   assert.equal(byFile.get(file), url, `Published URL changed: ${file}`);
   assert.ok(redirects.includes(`${url.slice(0, 12)}${encodeURI(file.slice(0, -3))}/ ${url} 301\n`), file);
 }
+const { articles = [], weekly = [] } = Object.groupBy(index, post => post.section === 'weekly' ? 'weekly' : 'articles');
+const neighbors = new Map();
+for (const series of [articles, weekly]) {
+  for (const [i, post] of series.entries()) {
+    neighbors.set(post.url, [series[i + 1]?.url, series[i - 1]?.url]);
+  }
+}
 for (const [file, url] of byFile) {
   const html = read(`public${decodeURI(url)}index.html`);
   const source = read(`source/_posts/${file}`);
@@ -24,11 +31,17 @@ for (const [file, url] of byFile) {
   assert.ok(html.includes(`<html lang="${data.lang || 'zh-CN'}"`), file);
   assert.ok(html.includes(`"inLanguage":"${data.lang || 'zh-CN'}"`), file);
   assert.equal((html.match(/<h1[\s>]/gi) || []).length, 1, file);
+  const [previous, next] = neighbors.get(url);
+  const en = data.lang === 'en';
+  const expected = [previous && [en ? 'Previous' : '上一篇', previous], next && [en ? 'Next' : '下一篇', next]].filter(Boolean);
+  const nav = html.matchAll(/<div class="more">\s*<span>([^<]+)<\/span>\s*<a href="([^"]+)"/g);
+  assert.deepEqual(Array.from(nav, match => match.slice(1)), expected, `${file}: incorrect post navigation`);
   for (const [, id] of source.matchAll(/{%\s*post_link\s+(\S+)/g)) {
     const target = byFile.get(`${id}.md`);
     assert.ok(target && html.includes(`href="${target}"`), `${file}: unresolved ${id}`);
     links++;
   }
 }
+console.log(`Verified previous/next links for ${articles.length} articles and ${weekly.length} AI Weekly issues.`);
 const count = Object.keys(baseline).length;
 console.log(`${count}/${count} Hexo canonical URLs unchanged; ${index.length} published posts; ${links} post_link references resolved.`);
