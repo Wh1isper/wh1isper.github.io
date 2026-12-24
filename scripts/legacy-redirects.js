@@ -1,42 +1,33 @@
 "use strict";
 
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\"/g, "&quot;");
-}
+// Emit genuine HTTP 301 rules in public/_redirects for Cloudflare Workers Static Assets
+// whenever a post's date-prefixed source slug was shortened by short-permalink.js.
 
 hexo.extend.generator.register("legacy_redirects", function legacyRedirects(locals) {
-  const redirects = [];
+  const lines = [
+    "# Legacy date-prefixed post slugs -> canonical short slugs (HTTP 301)",
+  ];
+  const seen = new Set();
   const posts = locals.posts ? locals.posts.toArray() : [];
 
   for (const post of posts) {
     if (!post.date || typeof post.slug !== "string") continue;
     if (!/^\d{4}-\d{2}-\d{2}-/.test(post.slug)) continue;
 
-    const legacyPath = `${post.date.format("YYYY")}/${post.date.format("MM")}/${post.date.format("DD")}/${post.slug}/`;
-    if (legacyPath === post.path) continue;
+    const legacyPath = `/${post.date.format("YYYY")}/${post.date.format("MM")}/${post.date.format("DD")}/${post.slug}/`;
+    const targetPath = "/" + String(post.path || "").replace(/^\/+/, "");
+    if (legacyPath === targetPath) continue;
 
-    const target = hexo.config.root + post.path;
-    redirects.push({
-      path: legacyPath + "index.html",
-      data: `<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">
-  <link rel="canonical" href="${escapeHtml(target)}">
-  <title>Redirecting...</title>
-</head>
-<body>
-  <p>Redirecting to <a href="${escapeHtml(target)}">${escapeHtml(target)}</a></p>
-</body>
-</html>
-`,
-    });
+    const encodedLegacy = encodeURI(legacyPath);
+    const encodedTarget = encodeURI(targetPath);
+    if (seen.has(encodedLegacy)) continue;
+    seen.add(encodedLegacy);
+
+    lines.push(`${encodedLegacy} ${encodedTarget} 301`);
   }
 
-  return redirects;
+  return {
+    path: "_redirects",
+    data: lines.join("\n") + "\n",
+  };
 });
