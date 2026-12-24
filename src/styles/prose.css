@@ -35,7 +35,6 @@
 .prose :is(pre, table, .diagram-scroll, .katex) { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; overscroll-behavior-inline: contain; }
 .prose pre { background: var(--panel) !important; border: solid var(--edge); border-width: 0 0 1px; overflow: auto; padding: 17px 20px 20px; margin: 0 0 32px; line-height: 1; }
 .prose pre code { display: block; font: 14px/1.7 var(--mono); tab-size: 4; }
-[data-theme=dark] .astro-code, [data-theme=dark] .astro-code span { color: var(--shiki-dark) !important; }
 .codebar { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; background: var(--panel); color: var(--link); font: 13px var(--mono); border-block: 1px solid var(--edge); margin-top: 26px; }
 .codebar button { color: var(--faint); font: 12px/2 var(--sans); padding-inline: 5px; }
 .codebar button:hover { color: var(--link); }

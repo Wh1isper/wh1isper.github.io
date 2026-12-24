@@ -6,6 +6,7 @@ export const projects = {
   A13N: 'https://a13n.dev/', OwlSpace: 'https://owlspace.app/', FogApps: 'https://fogapps.com/',
   'learn.wh1isper.top': 'https://learn.wh1isper.top/', GitHub: 'https://github.com/Wh1isper', X: 'https://x.com/wh1isper_',
 };
+export const profiles = ['https://wh1isper.top/', projects['learn.wh1isper.top'], projects.GitHub, projects.X];
 const featured = new Set([
   '2026-12-23-2026-review-and-2027-outlook', '2026-08-16-next-generation-agent-foundation',
   '2026-02-17-architecture-of-cloud-agent', '2025-06-17-context-engineering',

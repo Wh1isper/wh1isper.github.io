@@ -41,7 +41,9 @@ export function setup(blocks: NodeListOf<HTMLElement>, open: (node: Element) => 
     const button = document.createElement('button');
     button.setAttribute('aria-label', en ? 'Enlarge diagram' : '放大图表');
     frame.append(button);
-    button.onclick = () => { if (button.firstElementChild) open(button.firstElementChild); };
+    // Keep the current node per source, even while it lives in the viewer.
+    let current: SVGSVGElement | null = null;
+    button.onclick = () => { if (current) open(current); };
     const cue = () => {
       const wide = frame.scrollWidth > frame.clientWidth;
       expand.textContent = en ? (wide ? 'Scroll sideways · Expand ↗' : 'Expand ↗')
@@ -53,8 +55,12 @@ export function setup(blocks: NodeListOf<HTMLElement>, open: (node: Element) => 
       try {
         const { svg } = await mermaid.render(`diagram-${i}-${version}`, code.textContent);
         if (version !== revision) return;
-        button.innerHTML = svg;
-        const graphic = button.querySelector('svg')!;
+        const template = document.createElement('template');
+        template.innerHTML = svg;
+        const graphic = template.content.querySelector('svg')!;
+        if (current) current.replaceWith(graphic);
+        else button.append(graphic);
+        current = graphic;
         const width = graphic.viewBox.baseVal.width;
         graphic.style.setProperty('--native-width', `${width}px`);
         graphic.style.maxWidth = 'none';

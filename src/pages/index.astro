@@ -12,9 +12,10 @@ const all = await posts();
       {Object.entries(projects).map(([name, href]) => <a href={href}>{name}{!['GitHub', 'X'].includes(name) && ' ↗'}</a>)}
     </div>
   </section>
-  <div class="tabs flex" role="group" aria-label="文章分区">
+  <div class="tabs flex" hidden role="group" aria-label="文章分区">
     {Object.entries({ all: '全部', ...sections }).map(([section, label]) => <button data-filter={section} aria-pressed={section === 'all' ? 'true' : 'false'}>{label}</button>)}
   </div>
+  <script is:inline>document.querySelector('.tabs').hidden = false;</script>
   <List items={all} filter />
   <a class="archive flex items-center justify-center" href="/archives/">查看全部 {all.length} 篇归档 →</a>
 </Layout>

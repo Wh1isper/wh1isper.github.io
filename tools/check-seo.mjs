@@ -314,6 +314,10 @@ function checkPublicOutput() {
     'id="seo-header"',
   ];
 
+  const profiles = [
+    "https://wh1isper.top/", "https://learn.wh1isper.top/",
+    "https://github.com/Wh1isper", "https://x.com/wh1isper_",
+  ];
   const htmlFiles = walkHtml(PUBLIC_DIR);
   for (const htmlFile of htmlFiles) {
     const html = fs.readFileSync(htmlFile, "utf8");
@@ -330,7 +334,12 @@ function checkPublicOutput() {
       /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
     )) {
       try {
-        JSON.parse(m[1]);
+        const schema = JSON.parse(m[1]);
+        const person = schema.author ?? schema.mainEntity ?? schema.publisher;
+        if (person?.["@type"] === "Person" &&
+            (person.sameAs?.length !== profiles.length || !profiles.every(url => person.sameAs.includes(url)))) {
+          errors.push(`public/${rel}: Person.sameAs must contain only Wh1isper's personal profiles`);
+        }
       } catch (e) {
         errors.push(`public/${rel}: invalid JSON-LD (${e.message})`);
       }
@@ -347,7 +356,7 @@ function checkPublicOutput() {
       }
     }
     if (html.includes("{% post_link")) errors.push(`public/${rel}: unresolved post_link`);
-    if (html.includes("<!DOCTYPE html>") && (html.match(/<h1[\s>]/gi) || []).length !== 1) {
+    if (rel !== "googlec5a2a89a2b347b1d.html" && (html.match(/<h1[\s>]/gi) || []).length !== 1) {
       errors.push(`public/${rel}: expected one h1`);
     }
     if (mbIdx !== -1) {

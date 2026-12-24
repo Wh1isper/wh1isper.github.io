@@ -12,11 +12,21 @@
   scroll-padding-top: 42px;
   color-scheme: light;
 }
-:root[data-theme=dark] {
-  --paper: #12151c; --panel: #20232c; --card: #1e222a; --ink: #f2ebd9;
-  --copy: #ded9cd; --faint: #b4aea4; --edge: #373942; --accent: #d7ae60; --link: #ddba72;
-  --purple: #b987ff; --gold: #fbb145; --red: #fa5e61; --blue: #639eff; --green: #48b77b;
-  color-scheme: dark;
+/* Both an explicit choice and a script-free system preference use this palette. */
+@custom-variant night {
+  &[data-theme=dark] { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme=light]) { @slot; }
+  }
+}
+:root {
+  @variant night {
+    --paper: #12151c; --panel: #20232c; --card: #1e222a; --ink: #f2ebd9;
+    --copy: #ded9cd; --faint: #b4aea4; --edge: #373942; --accent: #d7ae60; --link: #ddba72;
+    --purple: #b987ff; --gold: #fbb145; --red: #fa5e61; --blue: #639eff; --green: #48b77b;
+    color-scheme: dark;
+    & :is(.astro-code, .astro-code span) { color: var(--shiki-dark) !important; }
+  }
 }
 body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
 a:hover, button:hover, summary:hover { color: var(--link); }

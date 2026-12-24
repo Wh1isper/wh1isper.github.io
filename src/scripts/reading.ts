@@ -40,9 +40,8 @@ function openViewer(target: Element) {
   viewer.onclose = () => {
     parent.style.removeProperty('height');
     parent.style.removeProperty('width');
-    // A system theme change may have regenerated the diagram in the meantime.
-    if (parent.firstElementChild) target.remove();
-    else parent.append(target);
+    // A theme change may have replaced the original SVG while zoomed in.
+    parent.append(canvas.firstElementChild!);
   };
 }
 zoom.onclick = () => setZoom(!canvas.classList.contains('large'));

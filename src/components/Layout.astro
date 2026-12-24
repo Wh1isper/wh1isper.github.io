@@ -1,5 +1,5 @@
 ---
-import { projects, type Post } from '../lib/blog';
+import { profiles, projects, type Post } from '../lib/blog';
 import Hood from './Hood.astro';
 import Search from './Search.astro';
 import '../styles/site.css';
@@ -12,7 +12,7 @@ const lang = post?.entry.data.lang ?? 'zh-CN';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(post?.entry.data.banner_img || '/img/banner.png', Astro.site).href;
 const person = {
-  '@type': 'Person', '@id': `${Astro.site}about/#person`, name: 'Wh1isper', url: `${Astro.site}about/`, sameAs: Object.values(projects),
+  '@type': 'Person', '@id': `${Astro.site}about/#person`, name: 'Wh1isper', url: `${Astro.site}about/`, sameAs: profiles,
 };
 const schema = post ? {
   '@type': 'BlogPosting', headline: title, description, image, url: canonical, inLanguage: lang,
@@ -28,14 +28,17 @@ const pageTitle = home ? title : `${title} · Wh1isper`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f3eb" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3eb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12151c" />
     <script is:inline>
       const preference = matchMedia('(prefers-color-scheme: dark)');
       const key = 'wh1isper-theme';
       function applyTheme(choice) {
         const theme = choice || (preference.matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#12151c' : '#f6f3eb';
+        for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+          meta.content = theme === 'dark' ? '#12151c' : '#f6f3eb';
+        }
         document.dispatchEvent(new Event('themechange'));
       }
       function followSystem() {
@@ -73,10 +76,12 @@ const pageTitle = home ? title : `${title} · Wh1isper`;
     <header class="shell line flex items-center justify-between" lang="zh-CN">
       <a class="brand flex items-center" href="/" aria-label="Wh1isper 首页"><Hood />Wh1isper</a>
       <nav class="flex items-center" aria-label="主导航">
-        <a href="/">文章</a><a href="/#pulse">热点</a><a href="/#weekly">周报</a>
+        <a href="/">文章</a>
+        <a href="/archives/" data-feed="pulse">热点</a>
+        <a href="/categories/AI-Weekly/" data-feed="weekly">周报</a>
         <a href={projects['learn.wh1isper.top']}>笔记 ↗</a><a href="/about/">关于</a>
       </nav>
-      <div class="tools flex items-center">
+      <div class="tools flex items-center" hidden>
         <button id="search" aria-label="搜索文章" aria-keyshortcuts="/ Meta+k Control+k" class="flex items-center gap-2">
           <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd>/</kbd>
         </button>
@@ -86,6 +91,16 @@ const pageTitle = home ? title : `${title} · Wh1isper`;
         </button>
       </div>
     </header>
+    <script is:inline>
+      document.querySelector('.tools').hidden = false;
+      for (const link of document.querySelectorAll('nav [data-feed]')) {
+        link.onclick = event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          location.href = '/#' + link.dataset.feed;
+        };
+      }
+    </script>
     <main class="shell flex-1"><slot /></main>
     <footer class="shell links flex flex-wrap items-center" lang="zh-CN">
       <span><b>LFM</b> · WeChat: Wh1isper（备注 blog/github）</span>
