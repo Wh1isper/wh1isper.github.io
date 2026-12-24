@@ -1,0 +1,101 @@
+.progress { position: fixed; z-index: 3; top: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.heading { padding: 59px 0 28px; margin-bottom: 30px; border-bottom: 1px solid var(--edge); }
+.heading h1 { font: 400 43px/1.36 var(--serif); letter-spacing: -.6px; overflow-wrap: anywhere; text-wrap: pretty; }
+.heading p { font: 20px/1.7 var(--serif); color: var(--faint); margin-top: 8px; letter-spacing: .03em; }
+.meta { margin-top: 21px; gap: 8px 18px; color: var(--faint); font: 12.5px/1.7 var(--mono); }
+.meta details { position: relative; margin-left: auto; }
+.meta summary { list-style: none; font: 13px var(--sans); color: var(--copy); }
+.meta summary::-webkit-details-marker { display: none; }
+.meta summary span { display: inline-block; margin-left: 4px; }
+.meta [open] summary span { transform: rotate(180deg); }
+.outline { position: absolute; right: 0; z-index: 2; top: 32px; width: min(410px, 88vw); max-height: 55vh; overflow: auto; background: var(--card); border: 1px solid var(--edge); box-shadow: 0 9px 28px #1113180e; padding: 12px 19px; }
+.outline a { display: block; padding-block: 5px; font: 14px/1.7 var(--sans); }
+.outline .indent { padding-left: 15px; font-size: 13px; }
+.prose { color: var(--copy); font: 18.5px/2.02 var(--serif); overflow-wrap: anywhere; }
+.prose:lang(en) { font-size: 20px; line-height: 1.78; }
+.prose p { margin: 21px 0; text-wrap: pretty; }
+.prose :is(h2,h3,h4,h5,h6) { color: var(--ink); font-weight: 700; font-size: 1.1em; line-height: 1.5; margin: 32px 0 15px; }
+.prose h2 { font-size: 26px; margin: 44px 0 17px; letter-spacing: .01em; }
+.prose h3 { font-size: 22px; }
+.prose a { color: var(--link); text-underline-offset: 4px; }
+.prose a:hover { text-decoration: underline; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose :is(ul,ol) { padding-left: 1.5em; margin: .75em 0; }
+.prose li::marker { color: var(--link); }
+.prose li + li { margin-top: .3em; }
+.prose hr { border-color: var(--edge); margin: 40px 0; }
+.prose blockquote { color: var(--faint); border-left: 2px solid var(--accent); padding-left: 1em; margin: 28px 0; }
+.prose table { display: block; overflow-x: auto; font-size: .9em; margin: 24px 0; line-height: 1.6; }
+.prose th, .prose td { padding: 10px 14px; border: 1px solid var(--edge); min-width: 6em; }
+.prose th { background: var(--panel); }
+.prose :is(.katex-display, .katex) { max-width: 100%; overflow: auto hidden; padding: 3px 0; }
+.prose .katex { display: inline-block; vertical-align: middle; font-size: .96em; }
+.prose :not(pre) > code { font: .82em/1.5 var(--mono); background: var(--panel); border-radius: 4px; padding: .13em .32em; }
+.prose :is(pre, table, .diagram-scroll, .katex) { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; overscroll-behavior-inline: contain; }
+.prose pre { background: var(--panel) !important; border: solid var(--edge); border-width: 0 0 1px; overflow: auto; padding: 17px 20px 20px; margin: 0 0 32px; line-height: 1; }
+.prose pre code { display: block; font: 14px/1.7 var(--mono); tab-size: 4; }
+.codebar { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; background: var(--panel); color: var(--link); font: 13px var(--mono); border-block: 1px solid var(--edge); margin-top: 26px; }
+.codebar button { color: var(--faint); font: 12px/2 var(--sans); padding-inline: 5px; }
+.codebar button:hover { color: var(--link); }
+.prose figure { margin: 30px 0; }
+.prose img { max-width: 100%; height: auto; }
+.picture, .diagram-scroll { position: relative; display: block; width: 100%; border-radius: 6px; border: 1px solid var(--edge); background: var(--card); overflow: auto; }
+.picture, .canvas img { background: #faf9f5; }
+.picture img { margin: auto; }
+.picture, .diagram-scroll button { cursor: zoom-in; }
+.picture::after { content: '⤢'; position: absolute; right: 6px; bottom: 6px; border: 1px solid var(--edge); border-radius: 4px; background: var(--card); color: var(--link); font: 16px/24px var(--sans); width: 26px; opacity: .85; }
+.prose figcaption { text-align: center; font: 14px/1.75 var(--serif); color: var(--faint); margin: 9px 12px 0; }
+/* Give wide diagrams part of the desktop margin, but never shrink labels
+   below 86% of their native size. For larger diagrams the frame scrolls. */
+@media (min-width: 840px) {
+  .prose > .diagram { margin-inline: calc((100% - min(90vw, 960px)) / 2); }
+}
+.diagram-scroll { container-type: inline-size; }
+.diagram-scroll button { position: relative; display: block; min-width: 100%; padding: 18px 16px; }
+.diagram-scroll svg { display: block; margin: auto; width: clamp(calc(var(--native-width) * .86), 100cqw - 32px, var(--native-width)); height: auto; }
+.diagram .expand { float: right; margin-top: 7px; font: 12px/2 var(--sans); color: var(--link); }
+.diagram summary { margin-top: 7px; color: var(--faint); font: 12px/2 var(--sans); }
+.diagram details pre { margin-top: 8px; }
+#viewer { background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; }
+#viewer::backdrop { background: #090b10d4; }
+.viewer-tools { height: 52px; display: flex; align-items: center; justify-content: end; gap: 22px; padding: 0 4vw; color: #f2ebd9; font: 14px var(--sans); }
+.viewer-tools button:hover { color: #ddba72; }
+.canvas { overflow: auto; display: flex; height: calc(100% - 64px); padding: 0 3vw 12px; }
+.canvas > * { display: block; margin: auto; max-width: 100%; max-height: 100%; flex: none; border-radius: 6px; cursor: zoom-in; object-fit: contain; animation: appear .18s ease-out; }
+.canvas svg { width: min(100%, calc((100dvh - 112px) * var(--ratio) + 36px)); height: auto; padding: 18px; background: var(--card); }
+.canvas.large > * { cursor: zoom-out; max-width: none; max-height: none; height: auto; width: max(150vw, 1200px); }
+.canvas.large svg { width: max(115vw, calc(var(--native-width) * 1.4)); }
+@keyframes appear { from { opacity: .3; transform: scale(.98); } }
+.finish { margin: 50px 0 28px; }
+.achievement { border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent); padding: 15px 20px; gap: 13px; color: var(--link); font: 15px var(--serif); margin-bottom: 18px; opacity: .6; transition: background .5s, opacity .5s; }
+.achievement.earned { opacity: 1; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.earned .sig { animation: glow .8s ease-in-out; }
+.achievement b { color: var(--ink); font-weight: 400; }
+.achievement i { font: 14px var(--mono); margin-left: auto; }
+.more { display: flex; align-items: baseline; gap: 19px; font-size: 14px; color: var(--faint); padding: 10px 0; }
+.more span { flex: none; }
+.more a { color: var(--ink); font: 18px/1.65 var(--serif); overflow-wrap: anywhere; }
+.more a:hover { color: var(--link); }
+.finish .terms { margin-top: 20px; font: 13px var(--sans); color: var(--faint); gap: 9px 18px; }
+.giscus { margin-bottom: 32px; }
+@media (max-width: 640px) {
+  .heading { padding: 34px 0 20px; margin-bottom: 23px; }
+  .heading h1 { font-size: clamp(24px, 6.9vw, 36px); letter-spacing: -.5px; }
+  .heading p { font-size: 15px; letter-spacing: 0; margin-top: 6px; }
+  .meta { margin-top: 16px; gap: 9px; font-size: 11px; }
+  .meta summary { font-size: 12px; }
+  .prose { font-size: 16.5px; line-height: 1.96; }
+  .prose:lang(en) { font-size: 18px; }
+  .prose h2 { font-size: 21px; margin: 33px 0 13px; }
+  .prose h3 { font-size: 19px; }
+  .prose p { margin: 15px 0; }
+  .prose pre { padding: 14px 12px; }
+  .prose pre code { font-size: 13px; }
+  .prose figcaption { font-size: 13px; text-align: left; margin-inline: 0; }
+  .codebar { padding: 7px 12px; }
+  .achievement { gap: 7px; padding: 14px 12px; font-size: 14px; }
+  .more { gap: 12px; font-size: 12px; }
+  .more a { font-size: 15px; }
+  .finish { margin: 35px 0 23px; }
+}

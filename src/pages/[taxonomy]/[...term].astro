@@ -1,0 +1,26 @@
+---
+import Layout from '../../components/Layout.astro';
+import List from '../../components/List.astro';
+import { taxonomy } from '../../lib/blog';
+import { taxonomySlug } from '../../lib/routes';
+export async function getStaticPaths() {
+  const paths = [];
+  for (const field of ['tags', 'categories'] as const) {
+    const groups = await taxonomy(field);
+    const title = field === 'tags' ? '标签' : '分类';
+    paths.push({ params: { taxonomy: field, term: undefined }, props: { title, groups } });
+    for (const [name, items] of groups) {
+      paths.push({ params: { taxonomy: field, term: taxonomySlug(name) }, props: { title, name, items } });
+    }
+  }
+  return paths;
+}
+const { title, name, groups, items } = Astro.props;
+const base = `/${Astro.params.taxonomy}/`;
+---
+<Layout title={name || title} noindex>
+  <h1 class="directory">{name ? <><a href={base}>{title}</a> · {name}</> : title}</h1>
+  {items ? <List items={items} /> : <div class="terms flex flex-wrap">
+    {groups.map(([term, posts]) => <a href={base + taxonomySlug(term) + '/'}>{term} <small>{posts.length}</small></a>)}
+  </div>}
+</Layout>

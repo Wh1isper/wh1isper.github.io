@@ -1,0 +1,14 @@
+---
+import { render } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import { about } from '../lib/blog';
+import '../styles/prose.css';
+const page = await about();
+const { Content } = await render(page);
+---
+<Layout title={page.data.title} description={page.data.description}>
+  <article>
+    <div class="heading"><h1>{page.data.title}</h1></div>
+    <div class="prose markdown-body"><Content /></div>
+  </article>
+</Layout>

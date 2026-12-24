@@ -247,7 +247,11 @@ function checkPublicOutput() {
     "_redirects",
     "404.html",
     "atom.xml",
-    "local-search.xml",
+    "search-index.json",
+    "tags/index.html",
+    "categories/index.html",
+    "archives/index.html",
+    "about/index.html",
   ]) {
     if (!fs.existsSync(path.join(PUBLIC_DIR, required))) {
       errors.push(`public/${required} is missing`);
@@ -258,12 +262,15 @@ function checkPublicOutput() {
   if (fs.existsSync(path.join(PUBLIC_DIR, "xml", "local-search.xml"))) {
     errors.push("public/xml/local-search.xml leaked unrendered template exists");
   }
-  const searchXml = fs.readFileSync(
-    path.join(PUBLIC_DIR, "local-search.xml"),
-    "utf8"
-  );
-  if (searchXml.includes("{{ post.title }}") || searchXml.includes("{% if")) {
-    errors.push("public/local-search.xml contains unrendered template tags");
+  const search = fs.readFileSync(path.join(PUBLIC_DIR, "search-index.json"), "utf8");
+  if (search.includes("{{ post.title }}") || search.includes("{%")) {
+    errors.push("public/search-index.json contains unrendered template tags");
+  }
+  const index = JSON.parse(search);
+  for (const row of index) {
+    if (!row.title || !row.description || !row.section || !Array.isArray(row.tags) || !resolvePublicTarget(row.url)) {
+      errors.push(`public/search-index.json has invalid entry: ${row.id}`);
+    }
   }
 
   // Validate _redirects targets & no chains
@@ -275,6 +282,11 @@ function checkPublicOutput() {
   const lastmods = new Set(
     [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1])
   );
+  const expected = new Set(["/", "/about/", ...index.map(p => p.url)]);
+  if (locs.length !== expected.size || new Set(locs).size !== expected.size ||
+      locs.some(url => !expected.has(new URL(url).pathname))) {
+    errors.push("Sitemap must contain exactly the post URLs, home and about");
+  }
   if (locs.length === 0) {
     errors.push("public/sitemap.xml has 0 URLs");
   }
@@ -283,7 +295,7 @@ function checkPublicOutput() {
   }
   if (lastmods.size <= 1) {
     errors.push(
-      `public/sitemap.xml has only ${lastmods.size} unique <lastmod> date (check updated_option: date)`
+      `public/sitemap.xml has only ${lastmods.size} unique <lastmod> date (check front-matter dates)`
     );
   }
   for (const loc of locs) {
@@ -302,6 +314,10 @@ function checkPublicOutput() {
     'id="seo-header"',
   ];
 
+  const profiles = [
+    "https://wh1isper.top/", "https://learn.wh1isper.top/",
+    "https://github.com/Wh1isper", "https://x.com/wh1isper_",
+  ];
   const htmlFiles = walkHtml(PUBLIC_DIR);
   for (const htmlFile of htmlFiles) {
     const html = fs.readFileSync(htmlFile, "utf8");
@@ -318,14 +334,31 @@ function checkPublicOutput() {
       /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi
     )) {
       try {
-        JSON.parse(m[1]);
+        const schema = JSON.parse(m[1]);
+        const person = schema.author ?? schema.mainEntity ?? schema.publisher;
+        if (person?.["@type"] === "Person" &&
+            (person.sameAs?.length !== profiles.length || !profiles.every(url => person.sameAs.includes(url)))) {
+          errors.push(`public/${rel}: Person.sameAs must contain only Wh1isper's personal profiles`);
+        }
       } catch (e) {
         errors.push(`public/${rel}: invalid JSON-LD (${e.message})`);
       }
     }
 
     // Validate internal article links inside .markdown-body resolve in public/ or _redirects
-    const mbIdx = html.indexOf('<div class="markdown-body">');
+    const mbIdx = html.search(/<div class="[^"]*\bmarkdown-body\b[^"]*"/);
+    if (/^(?:20\d{2}|about)\//.test(rel) && mbIdx === -1) {
+      errors.push(`public/${rel}: missing article body`);
+    }
+    if (/^(?:tags|categories|archives|page)\//.test(rel) || rel === "404.html") {
+      if (!html.includes('name="robots" content="noindex, follow"')) {
+        errors.push(`public/${rel}: missing noindex, follow directive`);
+      }
+    }
+    if (html.includes("{% post_link")) errors.push(`public/${rel}: unresolved post_link`);
+    if (rel !== "googlec5a2a89a2b347b1d.html" && (html.match(/<h1[\s>]/gi) || []).length !== 1) {
+      errors.push(`public/${rel}: expected one h1`);
+    }
     if (mbIdx !== -1) {
       const endIdx = html.indexOf("</article>", mbIdx);
       const bodyHtml = endIdx !== -1 ? html.slice(mbIdx, endIdx) : html.slice(mbIdx);
@@ -362,40 +395,6 @@ function checkPublicOutput() {
           }
         }
       }
-    }
-  }
-
-  // Verify noindex on taxonomy/archive/pagination/404
-  for (const rel of [
-    "tags/index.html",
-    "categories/AI-Engineering/index.html",
-    "archives/index.html",
-    "page/2/index.html",
-    "404.html",
-  ]) {
-    const full = path.join(PUBLIC_DIR, rel);
-    if (fs.existsSync(full)) {
-      const html = fs.readFileSync(full, "utf8");
-      if (!html.includes('name="robots" content="noindex, follow"')) {
-        errors.push(`public/${rel}: missing noindex, follow directive`);
-      }
-    }
-  }
-
-  // Verify single visible <h1> on homepage, /about/, and key posts
-  for (const rel of [
-    "index.html",
-    "about/index.html",
-    "2026/12/23/2026-review-and-2027-outlook/index.html",
-    "2026/02/17/architecture-of-cloud-agent/index.html",
-    "2025/04/30/pymupdf4llm-mcp/index.html",
-  ]) {
-    const full = path.join(PUBLIC_DIR, rel);
-    if (!fs.existsSync(full)) continue;
-    const html = fs.readFileSync(full, "utf8");
-    const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
-    if (h1Count !== 1) {
-      errors.push(`public/${rel}: expected exactly 1 <h1>, found ${h1Count}`);
     }
   }
 

@@ -1,0 +1,135 @@
+---
+import { profiles, projects, type Post } from '../lib/blog';
+import Hood from './Hood.astro';
+import Search from './Search.astro';
+import '../styles/site.css';
+
+interface Props { title: string; description?: string; post?: Post; noindex?: boolean; }
+const { title, description = 'Wh1isper 的技术博客，专注于 AI Agent、Coding Agent、软件架构与数据可观测性。', post, noindex } = Astro.props;
+const home = Astro.url.pathname === '/';
+const about = Astro.url.pathname === '/about/';
+const lang = post?.entry.data.lang ?? 'zh-CN';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(post?.entry.data.banner_img || '/img/banner.png', Astro.site).href;
+const person = {
+  '@type': 'Person', '@id': `${Astro.site}about/#person`, name: 'Wh1isper', url: `${Astro.site}about/`, sameAs: profiles,
+};
+const schema = post ? {
+  '@type': 'BlogPosting', headline: title, description, image, url: canonical, inLanguage: lang,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }, author: person, publisher: { '@id': person['@id'] },
+  datePublished: post.date.toISOString(), dateModified: post.modified.toISOString(),
+} : about ? { '@type': 'ProfilePage', url: canonical, mainEntity: person } : {
+  '@type': 'WebSite', '@id': `${Astro.site}#website`, url: Astro.site, name: "Wh1isper's Blog", inLanguage: lang, description, publisher: person,
+};
+const pageTitle = home ? title : `${title} · Wh1isper`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3eb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12151c" />
+    <script is:inline>
+      const preference = matchMedia('(prefers-color-scheme: dark)');
+      const key = 'wh1isper-theme';
+      function applyTheme(choice) {
+        const theme = choice || (preference.matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+          meta.content = theme === 'dark' ? '#12151c' : '#f6f3eb';
+        }
+        document.dispatchEvent(new Event('themechange'));
+      }
+      function followSystem() {
+        let saved;
+        try { saved = localStorage.getItem(key); } catch {}
+        applyTheme(saved);
+      }
+      followSystem();
+      preference.addEventListener('change', followSystem);
+      addEventListener('storage', followSystem);
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelector('#theme').onclick = () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(key, next); } catch {}
+          applyTheme(next);
+        };
+      });
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/atom+xml" title="Wh1isper's Blog" href="/atom.xml" />
+    <meta property="og:type" content={post ? 'article' : 'website'} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body class:list={['flex min-h-screen flex-col', { reading: post || about }]}>
+    <header class="shell line flex items-center justify-between" lang="zh-CN">
+      <a class="brand flex items-center" href="/" aria-label="Wh1isper 首页"><Hood />Wh1isper</a>
+      <nav class="flex items-center" aria-label="主导航">
+        <a href="/">文章</a>
+        <a href="/archives/" data-feed="pulse">热点</a>
+        <a href="/categories/AI-Weekly/" data-feed="weekly">周报</a>
+        <a href={projects['learn.wh1isper.top']}>笔记 ↗</a><a href="/about/">关于</a>
+      </nav>
+      <div class="tools flex items-center" hidden>
+        <button id="search" aria-label="搜索文章" aria-keyshortcuts="/ Meta+k Control+k" class="flex items-center gap-2">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><kbd>/</kbd>
+        </button>
+        <button id="theme" aria-label="切换明暗主题">
+          <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </div>
+    </header>
+    <script is:inline>
+      document.querySelector('.tools').hidden = false;
+      for (const link of document.querySelectorAll('nav [data-feed]')) {
+        link.onclick = event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          location.href = '/#' + link.dataset.feed;
+        };
+      }
+    </script>
+    <main class="shell flex-1"><slot /></main>
+    <footer class="shell links flex flex-wrap items-center" lang="zh-CN">
+      <span><b>LFM</b> · WeChat: Wh1isper（备注 blog/github）</span>
+      <a href={projects['learn.wh1isper.top']}>learn.wh1isper.top ↗</a><a href="/atom.xml">RSS</a><a href="/llms.txt">llms.txt</a>
+    </footer>
+    <Search />
+    <div id="recall" role="status"></div>
+    <script>
+      const brand = document.querySelector<HTMLAnchorElement>('.brand')!;
+      const toast = document.querySelector('#recall')!;
+      function glow(text: string) {
+        toast.textContent = text;
+        brand.classList.add('recalling');
+        setTimeout(() => { brand.classList.remove('recalling'); toast.textContent = ''; }, 1250);
+      }
+      brand.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        if (location.pathname !== '/') {
+          try { sessionStorage.setItem('recall', 'home'); } catch {}
+          return;
+        }
+        event.preventDefault();
+        if (location.hash) location.hash = '';
+        scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        glow('已回到页首');
+      };
+      try {
+        if (sessionStorage.getItem('recall')) { sessionStorage.removeItem('recall'); glow('已回到首页'); }
+      } catch {}
+    </script>
+  </body>
+</html>

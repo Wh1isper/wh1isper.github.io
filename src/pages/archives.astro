@@ -1,0 +1,11 @@
+---
+import Layout from '../components/Layout.astro';
+import List from '../components/List.astro';
+import { posts } from '../lib/blog';
+const all = await posts();
+---
+<Layout title="归档" noindex>
+  <h1 class="directory">归档 · {all.length}</h1>
+  <div class="links flex"><a href="/categories/">分类</a><a href="/tags/">标签</a></div>
+  <List items={all} />
+</Layout>

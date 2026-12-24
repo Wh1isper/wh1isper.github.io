@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Layout from '../components/Layout.astro';
+import Hood from '../components/Hood.astro';
+import { posts } from '../lib/blog';
+import { day, taxonomySlug } from '../lib/routes';
+import katex from 'katex/dist/katex.min.css?url';
+import '../styles/prose.css';
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((post, i) => ({
+    params: { path: post.path.slice(1, -1) },
+    props: { post, previous: all[i + 1], next: all[i - 1] },
+  }));
+}
+const { post, previous, next } = Astro.props;
+const { data, body = '' } = post.entry;
+const { Content, headings } = await render(post.entry);
+const outline = headings.filter(h => h.depth <= 3);
+const en = data.lang === 'en';
+const minutes = Math.max(1, Math.ceil((body.match(/\p{Script=Han}|[a-z0-9]+/giu) || []).length / (en ? 220 : 380)));
+---
+<Layout post={post} title={post.title} description={post.description}>
+  {data.math && <link rel="stylesheet" href={katex} />}
+  <div class="progress"></div>
+  <article>
+    <div class="heading">
+      <h1>{post.title}</h1>
+      {data.subtitle && data.subtitle !== post.title && <p>{data.subtitle}</p>}
+      <div class="meta flex flex-wrap items-center">
+        <time datetime={post.date.toISOString()}>{post.day}</time>
+        {data.updated && <time datetime={post.modified.toISOString()}>{en ? 'Updated' : '更新于'} {day(post.modified)}</time>}
+        <span>{minutes} {en ? 'min read' : '分钟'}</span>
+        {post.categories.map(term => <a href={`/categories/${taxonomySlug(term)}/`}>{term}</a>)}
+        {outline.length > 0 && <details>
+          <summary>{en ? 'Contents' : '目录'} <span>⌄</span></summary>
+          <div class="outline">{outline.map(h => <a class:list={{ indent: h.depth === 3 }} href={'#' + h.slug}>{h.text}</a>)}</div>
+        </details>}
+      </div>
+    </div>
+    <div class="prose markdown-body"><Content /></div>
+  </article>
+  <section class="finish">
+    <div class="achievement flex items-center"><Hood />{en ? 'Achievement' : '成就达成'} <b>{en ? 'Long read complete' : '「读完长文」'}</b><i>+10</i></div>
+    {previous && <div class="more"><span>{en ? 'Previous' : '上一篇'}</span><a href={previous.url}>{previous.title}</a></div>}
+    {next && <div class="more"><span>{en ? 'Next' : '下一篇'}</span><a href={next.url}>{next.title}</a></div>}
+    <div class="terms flex flex-wrap">{post.tags.map(tag => <a href={`/tags/${taxonomySlug(tag)}/`}>#{tag}</a>)}</div>
+  </section>
+  <div class="giscus"></div>
+  <dialog id="viewer" aria-label={en ? 'Large view' : '放大查看'}>
+    <div class="viewer-tools"><button id="zoom"></button><button id="close">{en ? 'Close' : '关闭'} ×</button></div>
+    <div class="canvas"></div>
+  </dialog>
+</Layout>
+<script src="../scripts/reading.ts"></script>
