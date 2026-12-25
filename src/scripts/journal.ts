@@ -272,16 +272,20 @@ function setupTooltip(tip: HTMLElement) {
       active = dot;
       dot.setAttribute('aria-expanded', 'true');
       dot.setAttribute('aria-describedby', 'quality');
-      const label = tip.querySelector('b')!;
-      label.textContent = dot.getAttribute('aria-label');
-      label.className = dot.classList[1];
+      tip.dataset.quality = dot.classList[1];
+      tip.querySelector('b')!.textContent = dot.getAttribute('aria-label');
       tip.querySelector('span')!.textContent = `拾取后绑定 · 约 ${row.dataset.minutes} 分钟`;
       tip.querySelector('small')!.hidden = !row.dataset.read;
       tip.hidden = false;
       const rect = dot.getBoundingClientRect();
-      tip.style.left = `${Math.max(16, Math.min(rect.left - 10, innerWidth - tip.offsetWidth - 16))}px`;
+      const center = rect.left + rect.width / 2;
+      const left = Math.max(8, Math.min(center - 20, innerWidth - tip.offsetWidth - 8));
       const top = rect.top - tip.offsetHeight - 14;
-      tip.style.top = `${top >= 8 ? top : rect.bottom + 14}px`;
+      const placedAbove = top >= 8;
+      tip.dataset.place = placedAbove ? 'top' : 'bottom';
+      tip.style.left = `${left}px`;
+      tip.style.top = `${placedAbove ? top : rect.bottom + 14}px`;
+      tip.style.setProperty('--arrow-x', `${center - left - tip.clientLeft}px`);
     }
     dot.onpointerenter = event => { if (event.pointerType === 'mouse') show(); };
     dot.onpointerleave = event => { if (event.pointerType === 'mouse') hide(); };

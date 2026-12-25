@@ -6,11 +6,12 @@
 .meta details { position: relative; margin-left: auto; }
 .meta summary { list-style: none; font: 13px var(--sans); color: var(--copy); }
 .meta summary::-webkit-details-marker { display: none; }
-.meta summary span { display: inline-block; margin-left: 4px; }
+.meta summary:hover, .meta [open] summary { color: var(--link); }
+.meta summary span { display: inline-block; margin-left: 4px; transition: transform .13s; }
 .meta [open] summary span { transform: rotate(180deg); }
-.outline { position: absolute; right: 0; z-index: 2; top: 32px; width: min(410px, 88vw); max-height: 55vh; overflow: auto; background: var(--card); border: 1px solid var(--edge); box-shadow: 0 9px 28px #1113180e; padding: 12px 19px; }
-.outline a { display: block; padding-block: 5px; font: 14px/1.7 var(--sans); }
-.outline .indent { padding-left: 15px; font-size: 13px; }
+.toc { position: absolute; right: 0; z-index: 2; top: 32px; width: min(410px, 88vw); max-height: 55vh; overflow: auto; background: var(--card); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 9px 28px #11131814; padding: 12px 19px; }
+.toc a { display: block; overflow-wrap: anywhere; padding-block: 5px; font: 14px/1.7 var(--sans); }
+.toc .indent { padding-left: 15px; font-size: 13px; }
 .prose { color: var(--copy); font: 16px/1.85 var(--sans); overflow-wrap: anywhere; }
 .prose:lang(en) { font-size: 16.5px; line-height: 1.75; }
 .prose p { margin: 18px 0; text-wrap: pretty; }
@@ -93,8 +94,8 @@ noscript .achievement, .achievement.earned { opacity: 1; background: color-mix(i
   .meta summary { font-size: 12px; padding-block: 10px; }
   .meta details { position: static; }
   .meta { position: relative; }
-  .outline { top: 100%; width: 100%; }
-  .outline a { min-height: 40px; padding-block: 8px; overflow-wrap: anywhere; }
+  .toc { top: 100%; width: 100%; }
+  .toc a { min-height: 40px; padding-block: 8px; }
   .viewer-tools button, .codebar button, .diagram .expand, .diagram summary { min-width: 40px; min-height: 40px; }
   .diagram summary { line-height: 40px; }
   .prose { font-size: 15.5px; line-height: 1.82; }

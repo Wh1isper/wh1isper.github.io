@@ -38,7 +38,7 @@ const minutes = readingMinutes(post.entry);
         {post.categories.map(term => <a href={`/categories/${taxonomySlug(term)}/`}>{term}</a>)}
         {outline.length > 0 && <details>
           <summary>{en ? 'Contents' : '目录'} <span>⌄</span></summary>
-          <div class="outline">{outline.map(h => <a class:list={{ indent: h.depth === 3 }} href={'#' + h.slug}>{h.text}</a>)}</div>
+          <div class="toc">{outline.map(h => <a class:list={{ indent: h.depth === 3 }} href={'#' + h.slug}>{h.text}</a>)}</div>
         </details>}
       </div>
     </div>
