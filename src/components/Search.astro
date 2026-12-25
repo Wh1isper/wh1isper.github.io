@@ -12,11 +12,19 @@
   type Result = { title: string; text: string; tags: string[]; label: string; section: string; description: string; url: string; day: string };
   let index: Result[];
   let current = 0;
+  function showState(message: string, loading = false) {
+    const state = document.createElement('p');
+    state.className = 'finder-state';
+    state.toggleAttribute('data-loading', loading);
+    state.textContent = message;
+    list.replaceChildren(state);
+  }
   function filter() {
     const query = input.value.trim().toLowerCase();
     const matches = (text: string) => text.toLowerCase().includes(query);
     const primary = index.filter(p => matches([p.label, p.section, ...p.tags, p.title, p.description].join(' ')));
     const results = primary.concat(index.filter(p => !primary.includes(p) && matches(p.text)));
+    if (!results.length) return showState('没有匹配的文章');
     list.replaceChildren();
     for (const p of results) {
       const a = document.createElement('a');
@@ -26,7 +34,6 @@
       a.append(p.title, meta);
       list.append(a);
     }
-    if (!results.length) list.textContent = '没有匹配的文章';
     current = 0;
     list.firstElementChild?.classList.add('active');
     list.scrollTop = 0;
@@ -35,11 +42,14 @@
     dialog.showModal();
     dialog.dispatchEvent(new Event('searchopen'));
     input.select();
-    list.textContent = '正在加载…';
+    if (index) return filter();
+    showState('正在加载索引…', true);
     try {
-      index ??= await fetch('/search-index.json').then(res => res.json());
-      filter();
-    } catch { list.textContent = '未能加载索引，请稍后再试。'; }
+      const response = await fetch('/search-index.json');
+      if (!response.ok) throw new Error(response.statusText);
+      index = await response.json();
+    } catch { return showState('未能加载索引，请稍后再试。'); }
+    filter();
   }
   document.querySelector('#search')!.addEventListener('click', open);
   dialog.querySelector('button')!.onclick = () => dialog.close();
