@@ -16,7 +16,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.3",
+    "astro": "^7.5.4",
     "js-yaml": "^4.3.3",
     "katex": "^0.19.1",
     "mdast-util-find-and-replace": "^3.0.5",
